@@ -1,0 +1,14 @@
+/* Estilo A «Olivo»: colores, letras y formas. */
+:root {
+  --fondo: #fbfbf8;
+  --tarjeta: #ffffff;
+  --tinta: #1f2a20;
+  --suave: #5a6659;
+  --olivo: #47603f;
+  --olivo-claro: #c9d3bf;
+  --tierra: #9a5b2e;
+  --linea: #dde2d6;
+  --titulo: "Cormorant Garamond", Georgia, serif;
+  --texto: "Inter", system-ui, sans-serif;
+  --radio: 6px;
+}

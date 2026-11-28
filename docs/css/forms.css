@@ -1,0 +1,34 @@
+/* Formularios y botones. */
+form { display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+input, textarea, select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font: 400 16px var(--texto);
+}
+textarea { min-height: 96px; resize: vertical; }
+input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+:focus-visible { outline: 3px solid var(--tierra); outline-offset: 2px; }
+button, .boton {
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid var(--olivo);
+  border-radius: var(--radio);
+  background: var(--olivo);
+  color: #fff;
+  font: 600 16px var(--texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; }
+.secundario { background: transparent; color: var(--olivo); }
+.opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opciones button[aria-pressed="false"] { background: transparent; color: var(--olivo); }

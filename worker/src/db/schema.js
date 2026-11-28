@@ -1,0 +1,27 @@
+// Crea las tablas si no existen (no hace falta ejecutar SQL a mano).
+const TABLAS = [
+  `CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS invitados (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    nombre_clave TEXT NOT NULL UNIQUE,
+    estado TEXT NOT NULL DEFAULT 'pendiente',
+    menu TEXT NOT NULL DEFAULT '',
+    mensaje TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE TABLE IF NOT EXISTS tareas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titulo TEXT NOT NULL,
+    fecha TEXT NOT NULL DEFAULT '',
+    hecha INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE TABLE IF NOT EXISTS intentos (tipo TEXT NOT NULL, momento INTEGER NOT NULL)`,
+];
+
+let listo = false;
+
+export async function asegurarEsquema(db) {
+  if (listo) return;
+  await db.batch(TABLAS.map((sql) => db.prepare(sql)));
+  listo = true;
+}

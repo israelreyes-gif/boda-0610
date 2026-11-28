@@ -1,0 +1,15 @@
+/* Zona de novios. */
+.pestanas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pestanas a { min-height: 44px; padding: 0 6px; font-size: 14px; }
+.pestanas a:not([aria-current]) { background: transparent; color: var(--olivo); }
+.cifra { display: flex; justify-content: space-between; align-items: baseline; }
+.cifra strong { font: 600 32px var(--titulo); font-variant-numeric: lining-nums; }
+.barra { height: 10px; margin-top: 8px; border-radius: 99px; background: var(--olivo-claro); overflow: hidden; }
+.barra div { height: 100%; background: var(--olivo); }
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.fila { display: flex; align-items: center; gap: 12px; }
+.fila .crece { flex: 1; min-width: 0; }
+.fila select { width: auto; min-height: 44px; }
+.fila input[type="checkbox"] { width: 26px; min-height: 26px; flex: none; accent-color: var(--olivo); }
+.quitar { min-height: 44px; width: 44px; flex: none; padding: 0; background: transparent; border: 0; color: var(--suave); font-size: 22px; }
+.hecha .fuerte { text-decoration: line-through; color: var(--suave); }

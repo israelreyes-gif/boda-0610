@@ -1,0 +1,24 @@
+/* Tarjetas y avisos. */
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 14px 16px;
+}
+.fuerte { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+#aviso {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  padding: 12px 16px;
+  border-radius: var(--radio);
+  background: var(--tinta);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  z-index: 3;
+}
+#aviso:empty { display: none; }

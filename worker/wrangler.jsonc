@@ -1,0 +1,14 @@
+{
+  "name": "boda-0610",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "boda-0610",
+      "database_id": "PENDIENTE"
+    }
+  ]
+}

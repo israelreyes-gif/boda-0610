@@ -1,0 +1,25 @@
+// Detalles de la boda: nombres, fecha, hora, lugar y mapa.
+import { json } from "../http/response.js";
+import { leerJson } from "../http/body.js";
+import { HttpError } from "../http/errors.js";
+import { limpiar, esFecha } from "../lib/texto.js";
+import { leerAjustes, escribirAjustes } from "../db/ajustes.js";
+
+const POR_DEFECTO = { nombre1: "", nombre2: "", fecha: "2028-10-06", hora: "", lugar: "", mapa: "" };
+
+export async function verDetalles({ db }) {
+  return json({ ...POR_DEFECTO, ...(await leerAjustes(db)) });
+}
+
+export async function guardarDetalles({ request, db }) {
+  const datos = await leerJson(request);
+  const nuevos = Object.fromEntries(
+    Object.keys(POR_DEFECTO).map((k) => [k, limpiar(datos[k], k === "mapa" ? 500 : 120)]),
+  );
+  if (!esFecha(nuevos.fecha)) throw new HttpError("La fecha no es válida");
+  if (nuevos.mapa && !nuevos.mapa.startsWith("https://")) {
+    throw new HttpError("El enlace del mapa debe empezar por https://");
+  }
+  await escribirAjustes(db, nuevos);
+  return json(nuevos);
+}

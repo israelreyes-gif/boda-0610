@@ -1,0 +1,14 @@
+// Pestañas de la zona de novios.
+import { elemento } from "../../ui/dom.js";
+
+const PESTANAS = [["invitados", "Invitados"], ["tareas", "Tareas"], ["detalles", "Detalles"]];
+
+export function pestanas(actual) {
+  return elemento(
+    "div",
+    { class: "pestanas" },
+    PESTANAS.map(([id, texto]) =>
+      elemento("a", { class: "boton", href: `#/novios/${id}`, "aria-current": id === actual && "page" }, texto),
+    ),
+  );
+}
