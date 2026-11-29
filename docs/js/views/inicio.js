@@ -10,7 +10,7 @@ export async function vistaInicio() {
   const d = await verDetalles();
   return [
     portada(d, fechaLarga(d.fecha)),
-    cuentaAtras(d.fecha),
+    cuentaAtras(d.fecha, d.hora),
     lugar(d),
     elemento("a", { class: "boton empuja", href: "#/confirmar" }, "Confirmar asistencia"),
   ];

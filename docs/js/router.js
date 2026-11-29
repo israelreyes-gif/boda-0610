@@ -39,7 +39,7 @@ export async function pintar() {
 
 export function iniciarRouter() {
   window.addEventListener("hashchange", () => {
-    window.scrollTo(0, 0);
+    document.getElementById("vista").scrollTop = 0;
     pintar();
   });
   pintar();

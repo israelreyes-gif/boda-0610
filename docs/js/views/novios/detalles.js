@@ -20,7 +20,7 @@ export async function apartadoDetalles() {
       texto("Primer nombre", "nombre1"),
       texto("Segundo nombre", "nombre2"),
       texto("Fecha", "fecha", { type: "date", required: true }),
-      texto("Hora", "hora", { placeholder: "Por ejemplo, 18:00" }),
+      texto("Hora", "hora", { type: "time" }),
       texto("Lugar", "lugar"),
       texto("Enlace del mapa", "mapa", { type: "url", maxlength: 500, placeholder: "https://" }),
     ),

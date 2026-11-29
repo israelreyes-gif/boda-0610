@@ -1,0 +1,14 @@
+/* Regla de la app: sin pellizco (zoom) y sin rebote. Ver README. */
+html, body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-x pan-y;
+}
+/* La página no se mueve: solo se desplaza el contenido. */
+main, textarea {
+  overflow-y: auto;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}

@@ -7,6 +7,21 @@ PWA para organizar una boda.
 | `docs/` | La app | GitHub Pages (rama `main`, carpeta `/docs`) |
 | `worker/` | La API | Cloudflare Workers + D1 |
 
+## Reglas de la app
+
+Tenerlas en cuenta **siempre**, en cada pantalla o función nueva.
+
+1. **Sin pellizco:** no se puede ampliar con dos dedos ni con doble toque.
+2. **Sin rebote:** la página no se estira al llegar arriba o abajo. Solo se desplaza el contenido.
+
+Cómo se cumple:
+
+- `docs/index.html`: etiqueta `viewport` sin zoom.
+- `docs/css/gestos.css`: página fija; se desplazan `main` y `textarea`.
+- `docs/js/gestos/`: bloquea el pellizco y el rebote en iPhone.
+- Una zona nueva con desplazamiento propio necesita `overflow-y: auto` y `overscroll-behavior: none`.
+- Los campos de texto usan letra de 16 px o más, para que iPhone no amplíe al escribir.
+
 ## Secretos del Worker
 
 Se crean en el dashboard de Cloudflare, como tipo **Secret**. Nunca se guardan en el repositorio.

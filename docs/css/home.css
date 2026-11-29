@@ -1,10 +1,8 @@
-/* Portada y cuenta atrás. */
+/* Portada. */
 .portada { text-align: center; padding: 20px 0 4px; }
 .portada .antetitulo { font-size: 13px; color: var(--suave); letter-spacing: 0.04em; }
 .portada h1 { font-size: clamp(56px, 20vw, 80px); margin-top: 10px; }
 .portada h1 span { display: block; }
 .portada h1 .union { font-size: 0.45em; color: var(--tierra); }
 .portada .fecha { margin-top: 16px; font-size: 14px; }
-.cuenta { text-align: center; padding: 14px; border-block: 1px solid var(--linea); }
-.cuenta strong { display: block; font: 600 56px/1 var(--titulo); font-variant-numeric: lining-nums; color: var(--olivo); }
 .empuja { margin-top: auto; }
