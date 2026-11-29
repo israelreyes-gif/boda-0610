@@ -1,12 +1,14 @@
-// Apartado de detalles: los datos de la boda y el horario del día.
+// Apartado de detalles: datos de la boda, horario del día y canciones.
 import { subapartados } from "./subapartados.js";
 import { datosBoda } from "./datos-boda.js";
 import { listaHorario } from "./horario/lista.js";
+import { gestionCanciones } from "./canciones/lista.js";
 
-const PARTES = { datos: datosBoda, horario: listaHorario };
+const PARTES = { datos: datosBoda, horario: listaHorario, canciones: gestionCanciones };
 const OPCIONES = [
   ["datos", "Datos", "#/novios/detalles"],
   ["horario", "Horario", "#/novios/detalles/horario"],
+  ["canciones", "Canciones", "#/novios/detalles/canciones"],
 ];
 
 export async function apartadoDetalles({ detalle, repintar }) {

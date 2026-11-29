@@ -66,6 +66,13 @@ Cómo se cumple:
 - El día de la boda se marca el momento actual según la hora del móvil (`docs/js/lib/horario.js`).
 - Los dibujos están en `docs/js/ui/dibujos.js`; sus nombres deben coincidir con `worker/src/horario/dibujos.js`.
 
+## Canciones
+
+- Los invitados entran desde Inicio (**Pide tu canción**) cuando los novios marcan **Detalles → Canciones → Abrir a los invitados**.
+- Un corazón por canción y móvil (`docs/js/lib/movil.js`): no hay usuarios, así que dos móviles son dos votos.
+- Una canción repetida no se duplica: suma un corazón. Cada móvil de invitado puede añadir hasta 15.
+- Quién pide cada canción solo lo ven los novios.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

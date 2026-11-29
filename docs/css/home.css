@@ -6,3 +6,7 @@
 .portada h1 .union { font-size: 0.45em; color: var(--tierra); }
 .portada .fecha { margin-top: 16px; font-size: 14px; }
 .empuja { margin-top: auto; }
+/* Accesos: de dos en dos; si solo hay uno, a lo ancho. */
+.accesos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.acceso { display: flex; flex-direction: column; align-items: center; gap: 8px; border-color: var(--olivo); color: var(--tinta); text-align: center; text-decoration: none; }
+.acceso:only-child { grid-column: 1 / -1; }

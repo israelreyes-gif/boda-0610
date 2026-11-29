@@ -48,6 +48,16 @@ const TABLAS = [
     lugar TEXT NOT NULL DEFAULT '',
     dibujo TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS canciones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titulo TEXT NOT NULL,
+    artista TEXT NOT NULL DEFAULT '',
+    quien TEXT NOT NULL DEFAULT '',
+    titulo_clave TEXT NOT NULL,
+    artista_clave TEXT NOT NULL DEFAULT '',
+    movil TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS votos (cancion_id INTEGER NOT NULL, movil TEXT NOT NULL, PRIMARY KEY (cancion_id, movil))`,
   `CREATE TABLE IF NOT EXISTS intentos (tipo TEXT NOT NULL, momento INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS privado (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS fotos (

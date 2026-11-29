@@ -1,4 +1,4 @@
-/* Horario del día: rama de olivo, botón del inicio y edición. */
+/* Horario del día: rama de olivo y edición. */
 .camino { margin: 0; padding: 0; list-style: none; background: url("../img/rama.svg") center top repeat-y; }
 .camino li { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; min-height: 96px; padding: 4px 0; }
 .momento-caja { grid-column: 1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; text-align: right; }
@@ -12,11 +12,6 @@
 .momento-dibujo .dibujo { width: 24px; height: 24px; }
 .camino .ahora .momento-dibujo { background: var(--tierra); color: #fff; box-shadow: 0 0 0 5px #f1e2d4; }
 @media (max-width: 379px) { .momento-dibujo { width: 40px; height: 40px; } }
-.ir-horario { border-color: var(--olivo); }
-label.publicar { flex-direction: row; align-items: center; gap: 12px; }
-.publicar .crece { flex: 1; display: flex; flex-direction: column; }
-.publicar .suave { font-weight: 400; }
-.publicar input { width: 28px; min-height: 28px; flex: none; accent-color: var(--olivo); }
 .dibujos { margin: 0; padding: 0; border: 0; min-width: 0; }
 .dibujos legend { margin-bottom: 6px; padding: 0; font-size: 14px; font-weight: 500; }
 .dibujos > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }

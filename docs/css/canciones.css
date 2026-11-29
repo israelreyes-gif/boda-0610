@@ -1,0 +1,16 @@
+/* Canciones: tocadiscos, discos, corazones y gestión. */
+.tocadiscos { position: relative; display: flex; justify-content: center; }
+.tocadiscos span { position: absolute; font-size: 36px; color: var(--tierra); }
+.tocadiscos .nota-1 { left: 20%; top: 12px; }
+.tocadiscos .nota-2 { right: 19%; top: 58px; color: var(--olivo); }
+.disco { width: 52px; height: 52px; flex: none; }
+.disco.grande { width: 150px; height: 150px; }
+.disco .surco { fill: none; stroke: #fff; stroke-opacity: 0.13; }
+.fila.vinilo { border-radius: 36px; padding: 8px 14px 8px 8px; }
+.vinilo .crece { overflow-wrap: anywhere; }
+button.corazon { flex-direction: column; width: auto; min-width: 48px; min-height: 48px; flex: none; padding: 0; border: 0; background: transparent; color: var(--suave); font-size: 13px; font-variant-numeric: lining-nums; }
+.corazon svg { width: 26px; height: 26px; fill: none; stroke: #d6504a; stroke-width: 1.8; stroke-linejoin: round; }
+.corazon[aria-pressed="true"] svg { fill: #d6504a; }
+.cuantos { flex: none; color: #b3403b; font-size: 15px; font-variant-numeric: lining-nums; }
+.pedida { overflow-wrap: anywhere; }
+.pedida .acciones button { flex: 1; min-height: 42px; padding: 0 4px; font-size: 14px; }
