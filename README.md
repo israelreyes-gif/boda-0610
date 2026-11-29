@@ -42,6 +42,7 @@ Cómo se cumple:
 1. Crear una cuenta de Google para la boda.
 2. En Google Cloud Console, crear un proyecto y activar **Google Drive API**.
 3. Configurar la pantalla de consentimiento (usuario externo) y **publicarla en producción**; en pruebas la conexión caduca a los 7 días.
+   Para publicarla hay que poner en la página de marca la página de inicio (`docs/info/`) y la de privacidad (`docs/info/privacidad.html`), y el dominio autorizado donde se publican.
 4. Crear un cliente OAuth de tipo aplicación web con esta URI de redirección: la de `URL_VUELTA` en `worker/wrangler.jsonc`.
 5. Guardar su identificador y su secreto como Secrets en Cloudflare.
 6. En la app: Novios → Fotos → Conectar con Google Drive.

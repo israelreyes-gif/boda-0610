@@ -1,0 +1,3 @@
+/* Páginas de información y privacidad. */
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--olivo); font-weight: 600; overflow-wrap: anywhere; }
