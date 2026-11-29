@@ -4,6 +4,7 @@ import { leerJson } from "../http/body.js";
 import { HttpError } from "../http/errors.js";
 import { limpiar, esFecha } from "../lib/texto.js";
 import { leerAjustes, escribirAjustes } from "../db/ajustes.js";
+import { hayHorario } from "../db/horario-visible.js";
 
 const POR_DEFECTO = { nombre1: "", nombre2: "", fecha: "2028-10-06", hora: "", lugar: "", mapa: "" };
 
@@ -12,7 +13,7 @@ export async function detallesActuales(db) {
 }
 
 export async function verDetalles({ db }) {
-  return json(await detallesActuales(db));
+  return json({ ...(await detallesActuales(db)), horario: await hayHorario(db) });
 }
 
 export async function guardarDetalles({ request, db }) {

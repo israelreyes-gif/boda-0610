@@ -41,6 +41,13 @@ const TABLAS = [
     pagado INTEGER NOT NULL DEFAULT 0,
     fecha_pago TEXT NOT NULL DEFAULT ''
   )`,
+  `CREATE TABLE IF NOT EXISTS horario (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    hora TEXT NOT NULL,
+    titulo TEXT NOT NULL,
+    lugar TEXT NOT NULL DEFAULT '',
+    dibujo TEXT NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS intentos (tipo TEXT NOT NULL, momento INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS privado (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS fotos (

@@ -6,10 +6,12 @@ import { vistaAcceso } from "./views/acceso.js";
 import { vistaInicio } from "./views/inicio.js";
 import { vistaConfirmar } from "./views/confirmar.js";
 import { vistaAlbum } from "./views/album.js";
+import { vistaHorario } from "./views/horario.js";
 import { vistaNovios } from "./views/novios/zona.js";
 import { vistaError } from "./views/error.js";
 
-const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, album: vistaAlbum, novios: vistaNovios };
+const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, album: vistaAlbum, novios: vistaNovios };
+const DENTRO_DE_INICIO = ["confirmar", "horario"];
 
 let turno = 0;
 let pintada; // dirección de la pantalla que se ve
@@ -27,7 +29,7 @@ export async function pintar() {
     return;
   }
   const nombre = VISTAS[seccion] ? seccion : "inicio";
-  pintarMenu(nombre === "confirmar" ? "inicio" : nombre);
+  pintarMenu(DENTRO_DE_INICIO.includes(nombre) ? "inicio" : nombre);
   // Al repintar la misma pantalla se deja lo que hay, para no saltar arriba.
   if (pintada !== location.hash) {
     pintada = undefined;

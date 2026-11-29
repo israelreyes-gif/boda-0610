@@ -59,6 +59,13 @@ Cómo se cumple:
 - El Worker impide llenar una mesa de más, o dejarla con menos plazas que personas sentadas.
 - Al borrar una mesa, su gente queda sin mesa.
 
+## Horario del día
+
+- Los novios lo preparan en **Detalles → Horario**. Los invitados lo ven (botón en Inicio) solo cuando marcan **Mostrar a los invitados**.
+- Se ordena por hora; lo anterior a las 6:00 se considera madrugada y va al final.
+- El día de la boda se marca el momento actual según la hora del móvil (`docs/js/lib/horario.js`).
+- Los dibujos están en `docs/js/ui/dibujos.js`; sus nombres deben coincidir con `worker/src/horario/dibujos.js`.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

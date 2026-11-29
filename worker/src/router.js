@@ -10,6 +10,7 @@ import * as tareas from "./routes/tareas.js";
 import { cargarPlan } from "./routes/plan.js";
 import * as mesas from "./routes/mesas.js";
 import { sentar, levantar } from "./routes/asientos.js";
+import * as horario from "./routes/horario.js";
 import { guardarPresupuesto } from "./routes/presupuesto.js";
 import { unirRespuesta, separarRespuesta, descartarRespuesta } from "./routes/respuestas.js";
 import { listarFotos } from "./routes/fotos/listar.js";
@@ -49,6 +50,12 @@ const RUTAS = [
   ["DELETE", /^\/mesas\/(\d+)$/, mesas.borrar, "novios"],
   ["PUT", /^\/mesas\/(\d+)\/invitados\/(\d+)$/, sentar, "novios"],
   ["DELETE", /^\/mesas\/(\d+)\/invitados\/(\d+)$/, levantar, "novios"],
+  ["GET", /^\/horario$/, horario.ver],
+  ["POST", /^\/horario$/, horario.crear, "novios"],
+  ["POST", /^\/horario\/ejemplo$/, horario.ejemplo, "novios"],
+  ["PUT", /^\/horario\/visible$/, horario.publicar, "novios"],
+  ["PUT", /^\/horario\/(\d+)$/, horario.editar, "novios"],
+  ["DELETE", /^\/horario\/(\d+)$/, horario.borrar, "novios"],
   ["GET", /^\/tareas$/, tareas.listar, "novios"],
   ["POST", /^\/tareas$/, tareas.crear, "novios"],
   ["POST", /^\/tareas\/plan$/, cargarPlan, "novios"],
