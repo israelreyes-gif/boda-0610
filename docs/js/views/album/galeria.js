@@ -1,30 +1,36 @@
 // Cuadrícula de fotos, por páginas.
 import { elemento } from "../../ui/dom.js";
 import { avisar } from "../../ui/aviso.js";
-import { listarFotos } from "../../api/fotos.js";
+import { crearCarrete } from "./carrete.js";
 import { miniatura } from "./miniatura.js";
+import { abrirVisor } from "./visor.js";
 
 export function galeria(primera) {
   if (!primera.fotos.length) return [elemento("p", { class: "suave centro" }, "Todavía no hay fotos.")];
 
+  const carrete = crearCarrete(primera);
   const rejilla = elemento("div", { class: "rejilla" });
   const mas = elemento("button", { class: "secundario", type: "button" }, "Ver más fotos");
-  let ultima = 0;
+  const cuadros = new Map();
 
-  const poner = ({ fotos, hayMas }) => {
-    rejilla.append(...fotos.map((f) => miniatura(f.id)));
-    ultima = fotos.at(-1)?.id || ultima;
-    mas.hidden = !hayMas;
+  const poner = (ids) => {
+    for (const id of ids) {
+      cuadros.set(id, miniatura(id, () => abrirVisor(carrete, id)));
+      rejilla.append(cuadros.get(id));
+    }
+    mas.hidden = !carrete.hayMas;
   };
+  carrete.alAnadir = poner;
+  carrete.alQuitar = (id) => cuadros.get(id)?.remove();
   mas.addEventListener("click", async () => {
     mas.disabled = true;
     try {
-      poner(await listarFotos(ultima));
+      await carrete.cargarMas();
     } catch (e) {
       avisar(e.message);
     }
     mas.disabled = false;
   });
-  poner(primera);
+  poner(carrete.ids);
   return [rejilla, mas];
 }

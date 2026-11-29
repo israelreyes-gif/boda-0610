@@ -2,12 +2,10 @@
 import { elemento } from "../../ui/dom.js";
 import { direccionMiniatura } from "../../fotos/miniaturas.js";
 import { alAsomar } from "../../ui/asomar.js";
-import { abrirVisor } from "./visor.js";
 
-export function miniatura(id) {
+export function miniatura(id, alPulsar) {
   const imagen = elemento("img", { alt: "" });
-  const boton = elemento("button", { class: "mini", type: "button", "aria-label": "Ver foto" }, imagen);
-  boton.addEventListener("click", () => abrirVisor(id, () => boton.remove()));
+  const boton = elemento("button", { class: "mini", type: "button", "aria-label": "Ver foto", onClick: alPulsar }, imagen);
   alAsomar(boton, async () => {
     try {
       imagen.src = await direccionMiniatura(id);
