@@ -32,3 +32,5 @@ Se crean en el dashboard de Cloudflare, como tipo **Secret**. Nunca se guardan e
 | `PIN_NOVIOS` | Clave de la zona de novios (mejor 8 caracteres o más) |
 
 La app llama a la API a través del proxy de Netlify (`/boda-0610`).
+
+Sin código solo se pueden ver los nombres y la fecha (`GET /portada`), para la pantalla de entrada. Todo lo demás pide código o PIN.

@@ -4,13 +4,15 @@ import { error } from "./http/response.js";
 import { HttpError } from "./http/errors.js";
 import { asegurarEsquema } from "./db/schema.js";
 import { identificar } from "./auth/access.js";
-import { enrutar } from "./router.js";
+import { enrutar, rutaAbierta } from "./router.js";
 
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return preflight();
     try {
       await asegurarEsquema(env.DB);
+      const abierta = await rutaAbierta(request, env);
+      if (abierta) return conCors(abierta);
       const rol = await identificar(request, env);
       return conCors(await enrutar(request, env, rol));
     } catch (e) {

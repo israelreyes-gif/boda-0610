@@ -7,8 +7,12 @@ import { leerAjustes, escribirAjustes } from "../db/ajustes.js";
 
 const POR_DEFECTO = { nombre1: "", nombre2: "", fecha: "2028-10-06", hora: "", lugar: "", mapa: "" };
 
+export async function detallesActuales(db) {
+  return { ...POR_DEFECTO, ...(await leerAjustes(db)) };
+}
+
 export async function verDetalles({ db }) {
-  return json({ ...POR_DEFECTO, ...(await leerAjustes(db)) });
+  return json(await detallesActuales(db));
 }
 
 export async function guardarDetalles({ request, db }) {

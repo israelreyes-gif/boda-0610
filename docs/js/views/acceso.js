@@ -4,6 +4,7 @@ import { campo } from "../ui/campo.js";
 import { formulario } from "../ui/formulario.js";
 import { probarCodigo } from "../api/sesion.js";
 import { guardar } from "../store.js";
+import { cabecera } from "./acceso/cabecera.js";
 
 export function vistaAcceso(entrar) {
   const alEnviar = async ({ codigo }) => {
@@ -12,7 +13,7 @@ export function vistaAcceso(entrar) {
     entrar();
   };
   return [
-    elemento("div", { class: "portada" }, elemento("p", { class: "antetitulo" }, "ESTÁS INVITADO"), elemento("h1", {}, "Nuestra boda")),
+    cabecera(),
     elemento("p", { class: "suave centro" }, "Escribe el código que has recibido."),
     formulario(
       "Entrar",

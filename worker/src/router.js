@@ -3,8 +3,17 @@ import { HttpError } from "./http/errors.js";
 import { verSesion } from "./routes/sesion.js";
 import { verDetalles, guardarDetalles } from "./routes/detalles.js";
 import { confirmar } from "./routes/confirmacion.js";
+import { verPortada } from "./routes/portada.js";
 import * as invitados from "./routes/invitados.js";
 import * as tareas from "./routes/tareas.js";
+
+// Rutas abiertas: se pueden pedir sin código ni PIN.
+const ABIERTAS = { "GET /portada": verPortada };
+
+export function rutaAbierta(request, env) {
+  const accion = ABIERTAS[`${request.method} ${new URL(request.url).pathname}`];
+  return accion && accion({ db: env.DB });
+}
 
 const RUTAS = [
   ["GET", /^\/sesion$/, verSesion],
