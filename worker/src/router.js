@@ -1,6 +1,7 @@
 // Tabla de rutas: método + ruta → función, y quién puede usarla.
 import { HttpError } from "./http/errors.js";
 import { verSesion } from "./routes/sesion.js";
+import { verClaves, cambiarCodigo, cambiarPin } from "./routes/claves.js";
 import { verDetalles, guardarDetalles } from "./routes/detalles.js";
 import { confirmar } from "./routes/confirmacion.js";
 import { verPortada } from "./routes/portada.js";
@@ -27,6 +28,9 @@ const RUTAS = [
   ["GET", /^\/sesion$/, verSesion],
   ["GET", /^\/detalles$/, verDetalles],
   ["PUT", /^\/detalles$/, guardarDetalles, "novios"],
+  ["GET", /^\/claves$/, verClaves, "novios"],
+  ["PUT", /^\/claves\/codigo$/, cambiarCodigo, "novios"],
+  ["PUT", /^\/claves\/pin$/, cambiarPin, "novios"],
   ["POST", /^\/confirmacion$/, confirmar],
   ["GET", /^\/invitados$/, invitados.listar, "novios"],
   ["POST", /^\/invitados$/, invitados.crear, "novios"],

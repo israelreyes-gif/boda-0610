@@ -6,6 +6,7 @@ const PESTANAS = [
   ["tareas", "Tareas"],
   ["fotos", "Fotos"],
   ["detalles", "Detalles"],
+  ["gestion", "Gestión"],
 ];
 
 export function pestanas(actual) {

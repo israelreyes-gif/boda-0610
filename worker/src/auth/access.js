@@ -1,22 +1,22 @@
 // Decide quién llama: "novios" (PIN) o "invitado" (código).
 import { HttpError } from "../http/errors.js";
+import { leerCabecera } from "./cabecera.js";
 import { comprobarLimite, anotarFallo } from "./throttle.js";
-import { iguales } from "./compare.js";
+import { esAnterior } from "./anteriores.js";
+import { esCodigo } from "./codigo.js";
+import { esPin } from "./pin.js";
 
-function leerCabecera(request, nombre) {
-  const valor = request.headers.get(nombre) || "";
-  try {
-    return decodeURIComponent(valor.replace(/^Bearer\s+/i, "")).trim();
-  } catch {
-    return "";
-  }
-}
+const MENSAJES = {
+  pin: { mal: "PIN incorrecto", cambiado: "El PIN ha cambiado" },
+  codigo: { mal: "Código incorrecto", cambiado: "El código ha cambiado" },
+};
 
-async function validar(db, tipo, recibido, correcto) {
+async function validar(db, tipo, esBuena, clave) {
   await comprobarLimite(db, tipo);
-  if (await iguales(recibido, correcto)) return;
+  if (await esBuena()) return;
+  if (await esAnterior(db, tipo, clave)) throw new HttpError(MENSAJES[tipo].cambiado, 401);
   await anotarFallo(db, tipo);
-  throw new HttpError(tipo === "pin" ? "PIN incorrecto" : "Código incorrecto", 401);
+  throw new HttpError(MENSAJES[tipo].mal, 401);
 }
 
 export async function identificar(request, env) {
@@ -25,11 +25,11 @@ export async function identificar(request, env) {
   }
   const pin = leerCabecera(request, "X-Api-Key");
   if (pin) {
-    await validar(env.DB, "pin", pin, env.PIN_NOVIOS.trim());
+    await validar(env.DB, "pin", () => esPin(env.DB, env, pin), pin);
     return "novios";
   }
   const codigo = leerCabecera(request, "Authorization");
   if (!codigo) throw new HttpError("Falta el código de acceso", 401);
-  await validar(env.DB, "codigo", codigo.toLowerCase(), env.CODIGO_INVITADOS.trim().toLowerCase());
+  await validar(env.DB, "codigo", () => esCodigo(env.DB, env, codigo), codigo.toLowerCase());
   return "invitado";
 }

@@ -7,6 +7,7 @@ import { apartadoInvitados } from "./invitados.js";
 import { apartadoTareas } from "./tareas.js";
 import { apartadoDetalles } from "./detalles.js";
 import { apartadoFotos } from "./fotos.js";
+import { apartadoGestion } from "./gestion.js";
 import { fichaInvitado } from "./ficha.js";
 
 const APARTADOS = {
@@ -14,6 +15,7 @@ const APARTADOS = {
   tareas: apartadoTareas,
   fotos: apartadoFotos,
   detalles: apartadoDetalles,
+  gestion: apartadoGestion,
 };
 
 export async function vistaNovios({ apartado, detalle, repintar }) {

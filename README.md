@@ -28,6 +28,13 @@ Cómo se cumple:
 - `docs/img/novios.svg`: el dibujo animado. Si cambia su duración, cambiarla también en `docs/js/carga.js`.
 - `docs/js/carga.js` y `docs/css/carga.css`: quitan la animación cuando termina y la app está lista (máximo 15 segundos).
 
+## Código y PIN
+
+- Los dos secretos de Cloudflare son los **iniciales**. Los novios los cambian en Novios → Gestión; desde el primer cambio, el antiguo deja de valer.
+- El PIN nuevo se guarda sellado (no en claro) en la tabla `privado` de D1. Mejor largo.
+- Las claves antiguas se recuerdan para que un móvil desactualizado no cuente como intento fallido.
+- PIN olvidado: en la consola de D1 ejecutar `DELETE FROM privado WHERE clave = 'pin_novios';` y vuelve a valer `PIN_NOVIOS`.
+
 ## Invitados
 
 - **Mi lista** la escriben los novios. El contador de confirmados sale de ella.

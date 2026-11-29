@@ -1,6 +1,7 @@
 /* Zona de novios. */
-.pestanas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.pestanas a { min-height: 44px; padding: 0 2px; font-size: 13px; }
+.pestanas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.pestanas a { min-height: 44px; padding: 0; font-size: clamp(11px, 3.1vw, 13px); }
+.clave { overflow-wrap: anywhere; }
 .pestanas a:not([aria-current]) { background: transparent; color: var(--olivo); }
 .cifra { display: flex; justify-content: space-between; align-items: baseline; }
 .cifra strong { font: 600 32px var(--titulo); font-variant-numeric: lining-nums; }
