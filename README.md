@@ -44,6 +44,12 @@ Cómo se cumple:
 - Quitar a un invitado borra también sus respuestas unidas.
 - En la ficha se anota lo que digan de palabra. Una respuesta sin menú o sin mensaje no borra lo anotado.
 
+## Tareas
+
+- **Plan sugerido** (`worker/src/tareas/plan.js`): se carga una sola vez, con fechas calculadas desde el día de la boda. Si ese día cambia después, no se mueven solas.
+- Cada tarea tiene ficha con fecha, notas y un enlace web (solo `http`/`https`).
+- Las columnas nuevas de una tabla ya creada se añaden en `worker/src/db/migraciones.js`.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

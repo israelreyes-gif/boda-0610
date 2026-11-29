@@ -1,4 +1,6 @@
 // Crea las tablas si no existen (no hace falta ejecutar SQL a mano).
+import { migrar } from "./migraciones.js";
+
 const TABLAS = [
   `CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS invitados (
@@ -24,7 +26,9 @@ const TABLAS = [
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     titulo TEXT NOT NULL,
     fecha TEXT NOT NULL DEFAULT '',
-    hecha INTEGER NOT NULL DEFAULT 0
+    hecha INTEGER NOT NULL DEFAULT 0,
+    notas TEXT NOT NULL DEFAULT '',
+    enlace TEXT NOT NULL DEFAULT ''
   )`,
   `CREATE TABLE IF NOT EXISTS intentos (tipo TEXT NOT NULL, momento INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS privado (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,
@@ -42,5 +46,6 @@ let listo = false;
 export async function asegurarEsquema(db) {
   if (listo) return;
   await db.batch(TABLAS.map((sql) => db.prepare(sql)));
+  await migrar(db);
   listo = true;
 }

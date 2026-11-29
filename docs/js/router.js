@@ -12,6 +12,7 @@ import { vistaError } from "./views/error.js";
 const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, album: vistaAlbum, novios: vistaNovios };
 
 let turno = 0;
+let pintada; // dirección de la pantalla que se ve
 
 export async function pintar() {
   const miTurno = ++turno;
@@ -20,21 +21,30 @@ export async function pintar() {
   const conAcceso = leer("codigo") || leer("pin");
 
   if (!conAcceso) {
+    pintada = undefined;
     ocultarMenu();
     destino.replaceChildren(...vistaAcceso(pintar));
     return;
   }
   const nombre = VISTAS[seccion] ? seccion : "inicio";
   pintarMenu(nombre === "confirmar" ? "inicio" : nombre);
-  destino.replaceChildren(elemento("p", { class: "suave centro" }, "Cargando…"));
+  // Al repintar la misma pantalla se deja lo que hay, para no saltar arriba.
+  if (pintada !== location.hash) {
+    pintada = undefined;
+    destino.replaceChildren(elemento("p", { class: "suave centro" }, "Cargando…"));
+  }
   let contenido;
+  let fallo = false;
   try {
     contenido = await VISTAS[nombre]({ apartado, detalle, repintar: pintar });
   } catch (e) {
     contenido = vistaError(e, pintar);
+    fallo = true;
   }
   // Si mientras tanto se ha cambiado de pantalla, no se pisa la nueva.
-  if (miTurno === turno) destino.replaceChildren(...contenido);
+  if (miTurno !== turno) return;
+  destino.replaceChildren(...contenido);
+  pintada = fallo ? undefined : location.hash;
 }
 
 export function iniciarRouter() {

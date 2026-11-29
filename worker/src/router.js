@@ -7,6 +7,7 @@ import { confirmar } from "./routes/confirmacion.js";
 import { verPortada } from "./routes/portada.js";
 import * as invitados from "./routes/invitados.js";
 import * as tareas from "./routes/tareas.js";
+import { cargarPlan } from "./routes/plan.js";
 import { unirRespuesta, separarRespuesta, descartarRespuesta } from "./routes/respuestas.js";
 import { listarFotos } from "./routes/fotos/listar.js";
 import { subirFoto } from "./routes/fotos/subir.js";
@@ -41,7 +42,9 @@ const RUTAS = [
   ["DELETE", /^\/respuestas\/(\d+)$/, descartarRespuesta, "novios"],
   ["GET", /^\/tareas$/, tareas.listar, "novios"],
   ["POST", /^\/tareas$/, tareas.crear, "novios"],
+  ["POST", /^\/tareas\/plan$/, cargarPlan, "novios"],
   ["PATCH", /^\/tareas\/(\d+)$/, tareas.cambiar, "novios"],
+  ["PUT", /^\/tareas\/(\d+)$/, tareas.editar, "novios"],
   ["DELETE", /^\/tareas\/(\d+)$/, tareas.borrar, "novios"],
   ["GET", /^\/fotos$/, listarFotos],
   ["POST", /^\/fotos$/, subirFoto],

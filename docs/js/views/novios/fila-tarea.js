@@ -1,18 +1,14 @@
-// Una tarea.
+// Una tarea de la lista. Al tocarla se abre su ficha.
 import { elemento } from "../../ui/dom.js";
-import { marcarTarea, borrarTarea } from "../../api/tareas.js";
+import { marcarTarea } from "../../api/tareas.js";
 import { fechaLarga } from "../../lib/fechas.js";
+import { enlaceWeb } from "./enlace-web.js";
 import { accion } from "./accion.js";
-import { preguntar } from "../../ui/mensajes/advertencia.js";
 
-export function filaTarea({ id, titulo, fecha, hecha }, repintar) {
-  const quitar = async () => {
-    const si = await preguntar("¿Borrar esta tarea?", `«${titulo}»`, "Borrar");
-    if (si) accion(() => borrarTarea(id), repintar, "Tarea borrada");
-  };
+export function filaTarea({ id, titulo, fecha, hecha, notas, enlace }, repintar) {
   return elemento(
     "li",
-    { class: hecha ? "tarjeta fila hecha" : "tarjeta fila" },
+    { class: hecha ? "tarjeta fila tarea hecha" : "tarjeta fila tarea" },
     elemento("input", {
       type: "checkbox",
       checked: hecha,
@@ -22,9 +18,15 @@ export function filaTarea({ id, titulo, fecha, hecha }, repintar) {
     elemento(
       "div",
       { class: "crece" },
-      elemento("p", { class: "fuerte" }, titulo),
-      fecha && elemento("p", { class: "suave" }, fechaLarga(fecha)),
+      elemento(
+        "a",
+        { class: "abrir-ficha", href: `#/novios/tareas/${id}` },
+        elemento("p", { class: "fuerte" }, titulo),
+        fecha && elemento("p", { class: "suave" }, fechaLarga(fecha)),
+        notas && elemento("p", { class: "suave nota" }, notas),
+      ),
+      enlace && enlaceWeb(enlace, "web"),
     ),
-    elemento("button", { class: "quitar", type: "button", "aria-label": `Borrar ${titulo}`, onClick: quitar }, "×"),
+    elemento("span", { class: "entrar", "aria-hidden": "true" }, "›"),
   );
 }

@@ -9,6 +9,7 @@ import { apartadoDetalles } from "./detalles.js";
 import { apartadoFotos } from "./fotos.js";
 import { apartadoGestion } from "./gestion.js";
 import { fichaInvitado } from "./ficha.js";
+import { fichaTarea } from "./ficha-tarea.js";
 
 const APARTADOS = {
   invitados: apartadoInvitados,
@@ -22,6 +23,7 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
   if (!leer("pin")) return entradaPin(repintar);
   const actual = APARTADOS[apartado] ? apartado : "invitados";
   if (actual === "invitados" && detalle) return fichaInvitado({ detalle, repintar });
+  if (actual === "tareas" && detalle) return fichaTarea({ detalle, repintar });
   return [
     elemento("h1", {}, "Nuestra boda"),
     pestanas(actual),
