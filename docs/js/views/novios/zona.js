@@ -9,6 +9,8 @@ import { apartadoDetalles } from "./detalles.js";
 import { apartadoFotos } from "./fotos.js";
 import { apartadoGestion } from "./gestion.js";
 import { fichaInvitado } from "./ficha.js";
+import { fichaMesa } from "./mesas/ficha.js";
+import { nuevaMesa } from "./mesas/nueva.js";
 import { fichaTarea } from "./ficha-tarea.js";
 import { nuevaTarea } from "./nueva-tarea.js";
 
@@ -23,7 +25,9 @@ const APARTADOS = {
 export async function vistaNovios({ apartado, detalle, repintar }) {
   if (!leer("pin")) return entradaPin(repintar);
   const actual = APARTADOS[apartado] ? apartado : "invitados";
-  if (actual === "invitados" && detalle) return fichaInvitado({ detalle, repintar });
+  if (actual === "invitados" && /^\d+$/.test(detalle)) return fichaInvitado({ detalle, repintar });
+  if (actual === "invitados" && detalle === "mesa-nueva") return nuevaMesa();
+  if (actual === "invitados" && /^mesa-\d+$/.test(detalle)) return fichaMesa({ detalle, repintar });
   if (actual === "tareas" && detalle === "nueva") return nuevaTarea();
   if (actual === "tareas" && /^\d+$/.test(detalle)) return fichaTarea({ detalle, repintar });
   return [

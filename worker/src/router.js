@@ -8,6 +8,8 @@ import { verPortada } from "./routes/portada.js";
 import * as invitados from "./routes/invitados.js";
 import * as tareas from "./routes/tareas.js";
 import { cargarPlan } from "./routes/plan.js";
+import * as mesas from "./routes/mesas.js";
+import { sentar, levantar } from "./routes/asientos.js";
 import { guardarPresupuesto } from "./routes/presupuesto.js";
 import { unirRespuesta, separarRespuesta, descartarRespuesta } from "./routes/respuestas.js";
 import { listarFotos } from "./routes/fotos/listar.js";
@@ -41,6 +43,12 @@ const RUTAS = [
   ["POST", /^\/respuestas\/(\d+)\/unir$/, unirRespuesta, "novios"],
   ["POST", /^\/respuestas\/(\d+)\/separar$/, separarRespuesta, "novios"],
   ["DELETE", /^\/respuestas\/(\d+)$/, descartarRespuesta, "novios"],
+  ["GET", /^\/mesas$/, mesas.listar, "novios"],
+  ["POST", /^\/mesas$/, mesas.crear, "novios"],
+  ["PUT", /^\/mesas\/(\d+)$/, mesas.editar, "novios"],
+  ["DELETE", /^\/mesas\/(\d+)$/, mesas.borrar, "novios"],
+  ["PUT", /^\/mesas\/(\d+)\/invitados\/(\d+)$/, sentar, "novios"],
+  ["DELETE", /^\/mesas\/(\d+)\/invitados\/(\d+)$/, levantar, "novios"],
   ["GET", /^\/tareas$/, tareas.listar, "novios"],
   ["POST", /^\/tareas$/, tareas.crear, "novios"],
   ["POST", /^\/tareas\/plan$/, cargarPlan, "novios"],
@@ -64,7 +72,7 @@ export async function enrutar(request, env, rol) {
     const partes = pathname.match(patron);
     if (!partes || metodo !== request.method) continue;
     if (requiere && rol !== requiere) throw new HttpError("Solo para los novios", 403);
-    return accion({ request, env, db: env.DB, rol, id: Number(partes[1]) });
+    return accion({ request, env, db: env.DB, rol, id: Number(partes[1]), otro: Number(partes[2]) });
   }
   throw new HttpError("Ruta no encontrada", 404);
 }

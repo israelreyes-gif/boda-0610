@@ -52,6 +52,13 @@ Cómo se cumple:
 - **Presupuesto** y **Proveedores** salen de las tareas. Lo comprometido de una tarea es su coste (o lo pagado, si es más). El dinero se guarda en céntimos.
 - Las columnas nuevas de una tabla ya creada se añaden en `worker/src/db/migraciones.js`.
 
+## Mesas
+
+- Están en **Invitados → Mesas** (solo novios). Cada mesa tiene nombre y de 1 a 30 plazas.
+- Solo se sienta quien ha confirmado. Si deja de venir, pierde la mesa (`worker/src/db/invitados.js`).
+- El Worker impide llenar una mesa de más, o dejarla con menos plazas que personas sentadas.
+- Al borrar una mesa, su gente queda sin mesa.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

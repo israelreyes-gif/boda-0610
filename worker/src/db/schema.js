@@ -9,7 +9,13 @@ const TABLAS = [
     nombre_clave TEXT NOT NULL UNIQUE,
     estado TEXT NOT NULL DEFAULT 'pendiente',
     menu TEXT NOT NULL DEFAULT '',
-    mensaje TEXT NOT NULL DEFAULT ''
+    mensaje TEXT NOT NULL DEFAULT '',
+    mesa_id INTEGER
+  )`,
+  `CREATE TABLE IF NOT EXISTS mesas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    plazas INTEGER NOT NULL
   )`,
   `CREATE TABLE IF NOT EXISTS respuestas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

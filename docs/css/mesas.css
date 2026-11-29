@@ -1,0 +1,19 @@
+/* Mesas: plano, dibujo de cada mesa y ficha. */
+.plano { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.redonda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 8px; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); color: var(--tinta); text-align: center; text-decoration: none; }
+.redonda .fuerte { max-width: 100%; }
+.redonda.nueva { min-height: 150px; border: 1.5px dashed var(--olivo); color: var(--olivo); }
+.redonda .mas { font-size: 44px; line-height: 1.2; }
+.mesa-dibujo { width: 128px; max-width: 100%; aspect-ratio: 1; }
+.mesa-dibujo .tablero { fill: var(--tarjeta); stroke: var(--olivo-claro); stroke-width: 2; }
+.mesa-dibujo.llena .tablero { fill: var(--olivo-claro); }
+.mesa-dibujo .silla { fill: var(--tarjeta); stroke: var(--olivo); stroke-width: 1.5; }
+.mesa-dibujo .silla.ocupada { fill: var(--olivo); }
+.mesa-dibujo text { fill: var(--tinta); font: 600 17px var(--texto); font-variant-numeric: lining-nums; }
+.mesa-grande { display: flex; justify-content: center; }
+.mesa-grande .mesa-dibujo { width: 160px; }
+.nombre-mesa { overflow-wrap: anywhere; }
+.nombres { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.nombres li { max-width: 100%; padding: 5px 12px; border: 1px solid var(--linea); border-radius: 99px; background: var(--tarjeta); font-size: 14px; overflow-wrap: anywhere; }
+.datos-mesa { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 10px; }
+.fila button.asiento { width: auto; min-height: 44px; flex: none; padding: 0 14px; font-size: 14px; }

@@ -1,7 +1,4 @@
-/* Tareas: selector, contador, lista, presupuesto y proveedores. */
-.sub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; border: 1px solid var(--linea); border-radius: 99px; background: var(--tarjeta); }
-.sub a { display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 99px; color: var(--suave); font-size: 14px; font-weight: 600; text-decoration: none; }
-.sub a[aria-current] { background: var(--olivo-claro); color: var(--tinta); }
+/* Tareas: contador, lista, presupuesto y proveedores. */
 .marcador p { margin-top: 8px; font-size: 14px; }
 .rojo { color: var(--rojo); font-weight: 600; }
 .tierra { color: var(--tierra); font-weight: 600; }
