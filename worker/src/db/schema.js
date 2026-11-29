@@ -28,7 +28,12 @@ const TABLAS = [
     fecha TEXT NOT NULL DEFAULT '',
     hecha INTEGER NOT NULL DEFAULT 0,
     notas TEXT NOT NULL DEFAULT '',
-    enlace TEXT NOT NULL DEFAULT ''
+    enlace TEXT NOT NULL DEFAULT '',
+    proveedor TEXT NOT NULL DEFAULT '',
+    telefono TEXT NOT NULL DEFAULT '',
+    coste INTEGER NOT NULL DEFAULT 0,
+    pagado INTEGER NOT NULL DEFAULT 0,
+    fecha_pago TEXT NOT NULL DEFAULT ''
   )`,
   `CREATE TABLE IF NOT EXISTS intentos (tipo TEXT NOT NULL, momento INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS privado (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,

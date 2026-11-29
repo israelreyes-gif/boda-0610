@@ -3,16 +3,15 @@ import { json } from "../http/response.js";
 import { leerJson } from "../http/body.js";
 import { HttpError } from "../http/errors.js";
 import * as tabla from "../db/tareas.js";
-import { planCargado } from "../db/plan.js";
-import { leerBase, leerTarea } from "../tareas/leer.js";
+import { leerPresupuesto } from "../db/presupuesto.js";
+import { leerTarea } from "../tareas/leer.js";
 
 export async function listar({ db }) {
-  return json({ tareas: await tabla.todas(db), planCargado: await planCargado(db) });
+  return json({ tareas: await tabla.todas(db), presupuesto: await leerPresupuesto(db) });
 }
 
 export async function crear({ request, db }) {
-  const { titulo, fecha } = leerBase(await leerJson(request));
-  await tabla.insertar(db, titulo, fecha);
+  await tabla.insertar(db, leerTarea(await leerJson(request)));
   return json({ ok: true }, 201);
 }
 

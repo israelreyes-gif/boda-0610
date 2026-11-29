@@ -2,6 +2,11 @@
 const COLUMNAS = [
   ["tareas", "notas", "TEXT NOT NULL DEFAULT ''"],
   ["tareas", "enlace", "TEXT NOT NULL DEFAULT ''"],
+  ["tareas", "proveedor", "TEXT NOT NULL DEFAULT ''"],
+  ["tareas", "telefono", "TEXT NOT NULL DEFAULT ''"],
+  ["tareas", "coste", "INTEGER NOT NULL DEFAULT 0"],
+  ["tareas", "pagado", "INTEGER NOT NULL DEFAULT 0"],
+  ["tareas", "fecha_pago", "TEXT NOT NULL DEFAULT ''"],
 ];
 
 export async function migrar(db) {

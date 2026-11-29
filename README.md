@@ -44,10 +44,12 @@ Cómo se cumple:
 - Quitar a un invitado borra también sus respuestas unidas.
 - En la ficha se anota lo que digan de palabra. Una respuesta sin menú o sin mensaje no borra lo anotado.
 
-## Tareas
+## Tareas, presupuesto y proveedores
 
-- **Plan sugerido** (`worker/src/tareas/plan.js`): se carga una sola vez, con fechas calculadas desde el día de la boda. Si ese día cambia después, no se mueven solas.
-- Cada tarea tiene ficha con fecha, notas y un enlace web (solo `http`/`https`).
+- La lista resalta las tareas **atrasadas** y las que vencen en **30 días o menos** (`docs/js/lib/vencimiento.js`).
+- **Cargar plan sugerido** (`worker/src/tareas/plan.js`) añade las que falten, comparando por título; las fechas se calculan desde el día de la boda en ese momento.
+- Cada tarea puede tener fecha, notas, enlace web, proveedor, teléfono, coste, pagado y fecha del próximo pago.
+- **Presupuesto** y **Proveedores** salen de las tareas. Lo comprometido de una tarea es su coste (o lo pagado, si es más). El dinero se guarda en céntimos.
 - Las columnas nuevas de una tabla ya creada se añaden en `worker/src/db/migraciones.js`.
 
 ## Álbum de fotos

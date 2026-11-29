@@ -16,3 +16,9 @@ export function fechaLarga(iso) {
   );
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
+
+export function fechaCorta(iso) {
+  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
+    Date.UTC(...partes(iso)),
+  );
+}
