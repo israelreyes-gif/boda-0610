@@ -5,6 +5,9 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
+  "vars": {
+    "URL_VUELTA": "https://israelreyes-proxy.netlify.app/boda-0610/drive/vuelta"
+  },
   "d1_databases": [
     {
       "binding": "DB",

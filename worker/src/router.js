@@ -6,13 +6,20 @@ import { confirmar } from "./routes/confirmacion.js";
 import { verPortada } from "./routes/portada.js";
 import * as invitados from "./routes/invitados.js";
 import * as tareas from "./routes/tareas.js";
+import { listarFotos } from "./routes/fotos/listar.js";
+import { subirFoto } from "./routes/fotos/subir.js";
+import { verFoto, verMiniatura } from "./routes/fotos/ver.js";
+import { borrarFoto } from "./routes/fotos/borrar.js";
+import { verAjustes, guardarAjustes } from "./routes/fotos/ajustes.js";
+import { conectarDrive } from "./routes/drive/conectar.js";
+import { vueltaDrive } from "./routes/drive/vuelta.js";
 
 // Rutas abiertas: se pueden pedir sin código ni PIN.
-const ABIERTAS = { "GET /portada": verPortada };
+const ABIERTAS = { "GET /portada": verPortada, "GET /drive/vuelta": vueltaDrive };
 
 export function rutaAbierta(request, env) {
   const accion = ABIERTAS[`${request.method} ${new URL(request.url).pathname}`];
-  return accion && accion({ db: env.DB });
+  return accion && accion({ request, env, db: env.DB });
 }
 
 const RUTAS = [
@@ -28,6 +35,14 @@ const RUTAS = [
   ["POST", /^\/tareas$/, tareas.crear, "novios"],
   ["PATCH", /^\/tareas\/(\d+)$/, tareas.cambiar, "novios"],
   ["DELETE", /^\/tareas\/(\d+)$/, tareas.borrar, "novios"],
+  ["GET", /^\/fotos$/, listarFotos],
+  ["POST", /^\/fotos$/, subirFoto],
+  ["GET", /^\/fotos\/(\d+)$/, verFoto],
+  ["GET", /^\/fotos\/(\d+)\/mini$/, verMiniatura],
+  ["DELETE", /^\/fotos\/(\d+)$/, borrarFoto, "novios"],
+  ["GET", /^\/fotos\/ajustes$/, verAjustes, "novios"],
+  ["PUT", /^\/fotos\/ajustes$/, guardarAjustes, "novios"],
+  ["POST", /^\/drive\/conectar$/, conectarDrive, "novios"],
 ];
 
 export async function enrutar(request, env, rol) {
@@ -36,7 +51,7 @@ export async function enrutar(request, env, rol) {
     const partes = pathname.match(patron);
     if (!partes || metodo !== request.method) continue;
     if (requiere && rol !== requiere) throw new HttpError("Solo para los novios", 403);
-    return accion({ request, db: env.DB, rol, id: Number(partes[1]) });
+    return accion({ request, env, db: env.DB, rol, id: Number(partes[1]) });
   }
   throw new HttpError("Ruta no encontrada", 404);
 }

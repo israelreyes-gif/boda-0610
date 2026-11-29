@@ -6,8 +6,14 @@ import { pestanas } from "./pestanas.js";
 import { apartadoInvitados } from "./invitados.js";
 import { apartadoTareas } from "./tareas.js";
 import { apartadoDetalles } from "./detalles.js";
+import { apartadoFotos } from "./fotos.js";
 
-const APARTADOS = { invitados: apartadoInvitados, tareas: apartadoTareas, detalles: apartadoDetalles };
+const APARTADOS = {
+  invitados: apartadoInvitados,
+  tareas: apartadoTareas,
+  fotos: apartadoFotos,
+  detalles: apartadoDetalles,
+};
 
 export async function vistaNovios({ apartado, repintar }) {
   if (!leer("pin")) return entradaPin(repintar);

@@ -16,6 +16,14 @@ const TABLAS = [
     hecha INTEGER NOT NULL DEFAULT 0
   )`,
   `CREATE TABLE IF NOT EXISTS intentos (tipo TEXT NOT NULL, momento INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS privado (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS fotos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ref TEXT NOT NULL,
+    mini_ref TEXT NOT NULL,
+    bytes INTEGER NOT NULL,
+    creada INTEGER NOT NULL
+  )`,
 ];
 
 let listo = false;

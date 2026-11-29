@@ -9,8 +9,11 @@ export class ErrorApi extends Error {
   }
 }
 
+const sinRespuesta = (status) => new ErrorApi("El servidor no responde", status);
+
+// Hace la petición y devuelve la respuesta tal cual (sirve también para imágenes).
 // credenciales: permite probar una clave antes de guardarla.
-export async function pedir(ruta, { metodo = "GET", datos, credenciales } = {}) {
+export async function llamar(ruta, { metodo = "GET", datos, formulario, credenciales } = {}) {
   const { codigo, pin } = credenciales || { codigo: leer("codigo"), pin: leer("pin") };
   const headers = {};
   if (pin) headers["X-Api-Key"] = encodeURIComponent(pin);
@@ -19,13 +22,21 @@ export async function pedir(ruta, { metodo = "GET", datos, credenciales } = {}) 
 
   let respuesta;
   try {
-    respuesta = await fetch(API_URL + ruta, { method: metodo, headers, body: datos && JSON.stringify(datos) });
+    const body = formulario || (datos && JSON.stringify(datos));
+    respuesta = await fetch(API_URL + ruta, { method: metodo, headers, body });
   } catch {
     throw new ErrorApi("No hay conexión. Inténtalo de nuevo.", 0);
   }
+  if (respuesta.ok) return respuesta;
   const cuerpo = await respuesta.json().catch(() => null);
-  if (!respuesta.ok || cuerpo === null) {
-    throw new ErrorApi(cuerpo?.error || "El servidor no responde", respuesta.status);
-  }
+  if (!cuerpo?.error) throw sinRespuesta(respuesta.status);
+  throw new ErrorApi(cuerpo.error, respuesta.status);
+}
+
+// Igual, para las respuestas con datos.
+export async function pedir(ruta, opciones) {
+  const respuesta = await llamar(ruta, opciones);
+  const cuerpo = await respuesta.json().catch(() => null);
+  if (cuerpo === null) throw sinRespuesta(respuesta.status);
   return cuerpo;
 }

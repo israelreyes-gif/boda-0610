@@ -1,7 +1,12 @@
 // Pestañas de la zona de novios.
 import { elemento } from "../../ui/dom.js";
 
-const PESTANAS = [["invitados", "Invitados"], ["tareas", "Tareas"], ["detalles", "Detalles"]];
+const PESTANAS = [
+  ["invitados", "Invitados"],
+  ["tareas", "Tareas"],
+  ["fotos", "Fotos"],
+  ["detalles", "Detalles"],
+];
 
 export function pestanas(actual) {
   return elemento(

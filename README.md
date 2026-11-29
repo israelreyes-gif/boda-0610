@@ -27,6 +27,25 @@ Cómo se cumple:
 - `docs/img/novios.svg`: el dibujo animado. Si cambia su duración, cambiarla también en `docs/js/carga.js`.
 - `docs/js/carga.js` y `docs/css/carga.css`: quitan la animación cuando termina y la app está lista (máximo 15 segundos).
 
+## Álbum de fotos
+
+- **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.
+- Se guardan en Google Drive, carpeta «Fotos de la boda» (y dentro «miniaturas»). **No borrar ni mover esas carpetas a mano.**
+- La app solo tiene permiso sobre los archivos que ella crea (`drive.file`).
+- Quién las ve se elige en Novios → Fotos. Por defecto, solo los novios. Subir pueden todos.
+- Al borrar una foto en la app va a la papelera de Drive.
+- Tope de la app: 10 GB (`worker/src/fotos/limites.js`).
+- Las rutas usan el almacén a través de `worker/src/storage/index.js`: para cambiar de servicio se cambia ahí.
+
+### Conectar Google Drive (una sola vez)
+
+1. Crear una cuenta de Google para la boda.
+2. En Google Cloud Console, crear un proyecto y activar **Google Drive API**.
+3. Configurar la pantalla de consentimiento (usuario externo) y **publicarla en producción**; en pruebas la conexión caduca a los 7 días.
+4. Crear un cliente OAuth de tipo aplicación web con esta URI de redirección: la de `URL_VUELTA` en `worker/wrangler.jsonc`.
+5. Guardar su identificador y su secreto como Secrets en Cloudflare.
+6. En la app: Novios → Fotos → Conectar con Google Drive.
+
 ## Secretos del Worker
 
 Se crean en el dashboard de Cloudflare, como tipo **Secret**. Nunca se guardan en el repositorio.
@@ -35,7 +54,9 @@ Se crean en el dashboard de Cloudflare, como tipo **Secret**. Nunca se guardan e
 |---|---|
 | `CODIGO_INVITADOS` | Código que escriben los invitados |
 | `PIN_NOVIOS` | Clave de la zona de novios (mejor 8 caracteres o más) |
+| `GOOGLE_CLIENT_ID` | Identificador del cliente OAuth de Google |
+| `GOOGLE_CLIENT_SECRET` | Secreto del cliente OAuth de Google |
 
 La app llama a la API a través del proxy de Netlify (`/boda-0610`).
 
-Sin código solo se pueden ver los nombres y la fecha (`GET /portada`), para la pantalla de entrada. Todo lo demás pide código o PIN.
+Sin código solo se pueden ver los nombres y la fecha (`GET /portada`), para la pantalla de entrada. La otra ruta abierta es la vuelta de Google (`GET /drive/vuelta`), que exige la clave de un solo uso creada desde la zona de novios. Todo lo demás pide código o PIN.
