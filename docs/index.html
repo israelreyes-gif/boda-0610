@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/cuenta.css">
   <link rel="stylesheet" href="css/couple.css">
   <link rel="stylesheet" href="css/album.css">
+  <link rel="stylesheet" href="css/mensajes.css">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/gestos.css">
   <link rel="stylesheet" href="css/carga.css">
@@ -29,7 +30,7 @@
   <div id="carga" aria-hidden="true"><div id="carga-texto"></div><img src="img/novios.svg" alt="" width="372" height="170" onload="this.dataset.inicio = performance.now()"></div>
   <main id="vista"></main>
   <nav id="menu" aria-label="Secciones" hidden></nav>
-  <div id="aviso" role="status" aria-live="polite"></div>
+  <div id="aviso" popover="manual" role="status" aria-live="polite"></div>
   <script type="module" src="js/carga.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>

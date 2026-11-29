@@ -1,6 +1,6 @@
 // Estado de la conexión con Google Drive.
 import { elemento } from "../../ui/dom.js";
-import { avisar } from "../../ui/aviso.js";
+import { mostrarError } from "../../ui/mensajes/error.js";
 import { conectarDrive } from "../../api/album.js";
 
 export function conexion({ conectado }) {
@@ -14,7 +14,7 @@ export function conexion({ conectado }) {
     try {
       location.href = (await conectarDrive()).url;
     } catch (e) {
-      avisar(e.message);
+      mostrarError(e.message);
     }
     boton.disabled = false;
   });

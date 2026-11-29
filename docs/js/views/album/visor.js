@@ -5,6 +5,7 @@ import { fotosGrandes } from "../../fotos/grandes.js";
 import { alDeslizar } from "../../ui/deslizar.js";
 import { flechas } from "./flechas.js";
 import { botonBorrar } from "./borrar.js";
+import { notificar } from "../../ui/mensajes/nota.js";
 
 export function abrirVisor(carrete, primera) {
   const grandes = fotosGrandes();
@@ -62,6 +63,7 @@ export function abrirVisor(carrete, primera) {
   async function borrada(id) {
     const sitio = carrete.ids.indexOf(id);
     carrete.quitar(id);
+    notificar("Foto borrada");
     if (actual !== id) return;
     if (sitio === carrete.ids.length && carrete.hayMas) await carrete.cargarMas().catch(() => {});
     const otra = carrete.ids[sitio] || carrete.ids[sitio - 1];
@@ -71,6 +73,7 @@ export function abrirVisor(carrete, primera) {
   alDeslizar(marco, mover);
   // En la web también valen las flechas del teclado.
   const teclas = (e) => {
+    if (document.querySelector("dialog.ventana[open]")) return; // hay un mensaje delante
     if (e.key === "ArrowRight") mover(1);
     if (e.key === "ArrowLeft") mover(-1);
   };

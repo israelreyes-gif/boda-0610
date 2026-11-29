@@ -3,10 +3,12 @@ import { elemento } from "../../ui/dom.js";
 import { marcarTarea, borrarTarea } from "../../api/tareas.js";
 import { fechaLarga } from "../../lib/fechas.js";
 import { accion } from "./accion.js";
+import { preguntar } from "../../ui/mensajes/advertencia.js";
 
 export function filaTarea({ id, titulo, fecha, hecha }, repintar) {
-  const quitar = () => {
-    if (confirm(`¿Borrar la tarea «${titulo}»?`)) accion(() => borrarTarea(id), repintar);
+  const quitar = async () => {
+    const si = await preguntar("¿Borrar esta tarea?", `«${titulo}»`, "Borrar");
+    if (si) accion(() => borrarTarea(id), repintar, "Tarea borrada");
   };
   return elemento(
     "li",

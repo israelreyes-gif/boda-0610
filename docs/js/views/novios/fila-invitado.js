@@ -2,6 +2,7 @@
 import { elemento } from "../../ui/dom.js";
 import { cambiarEstado, borrarInvitado } from "../../api/invitados.js";
 import { accion } from "./accion.js";
+import { preguntar } from "../../ui/mensajes/advertencia.js";
 
 const ESTADOS = [["pendiente", "Pendiente"], ["si", "Viene"], ["no", "No viene"]];
 
@@ -12,8 +13,9 @@ export function filaInvitado({ id, nombre, estado, menu, mensaje }, repintar) {
     ESTADOS.map(([v, t]) => elemento("option", { value: v }, t)),
   );
   selector.value = estado;
-  const quitar = () => {
-    if (confirm(`¿Quitar a ${nombre} de la lista?`)) accion(() => borrarInvitado(id), repintar);
+  const quitar = async () => {
+    const si = await preguntar(`¿Quitar a ${nombre}?`, "Saldrá de la lista de invitados.", "Quitar");
+    if (si) accion(() => borrarInvitado(id), repintar, "Invitado quitado");
   };
   return elemento(
     "li",

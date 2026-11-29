@@ -1,6 +1,6 @@
 // Formulario que evita envíos dobles y muestra los errores.
 import { elemento } from "./dom.js";
-import { avisar } from "./aviso.js";
+import { mostrarError } from "./mensajes/error.js";
 
 export function formulario(textoBoton, alEnviar, ...campos) {
   const boton = elemento("button", { type: "submit" }, textoBoton);
@@ -11,7 +11,7 @@ export function formulario(textoBoton, alEnviar, ...campos) {
     try {
       await alEnviar(Object.fromEntries(new FormData(form)), form);
     } catch (e) {
-      avisar(e.message);
+      mostrarError(e.message);
     } finally {
       boton.disabled = false;
     }

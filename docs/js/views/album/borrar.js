@@ -1,20 +1,20 @@
-// Botón de borrar (solo novios). Pide confirmación.
+// Botón de borrar (solo novios). Pregunta antes.
 import { elemento } from "../../ui/dom.js";
 import { borrarFoto } from "../../api/fotos.js";
+import { preguntar } from "../../ui/mensajes/advertencia.js";
+import { mostrarError } from "../../ui/mensajes/error.js";
 
 export function botonBorrar(id, alBorrar) {
   const boton = elemento("button", { type: "button", class: "borrar" }, "Borrar");
   boton.addEventListener("click", async () => {
-    if (!confirm("¿Borrar esta foto del álbum?")) return;
+    if (!(await preguntar("¿Borrar esta foto?", "Dejará de verse en el álbum.", "Borrar"))) return;
     boton.disabled = true;
     try {
       await borrarFoto(id);
       alBorrar();
     } catch (e) {
-      // El aviso normal quedaría debajo de la foto: se muestra en el botón.
-      boton.textContent = "No se pudo. Reintentar";
       boton.disabled = false;
-      console.warn(e.message);
+      mostrarError(e.message, "No se ha podido borrar");
     }
   });
   return boton;

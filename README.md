@@ -15,6 +15,7 @@ Tenerlas en cuenta **siempre**, en cada pantalla o función nueva.
 2. **Sin rebote:** la página no se estira al llegar arriba o abajo. Solo se desplaza el contenido.
 3. **Siempre actualizada:** cada apertura descarga la app de nuevo. La copia guardada es solo para cuando no hay conexión.
 4. **Animación de los novios:** sale solo al abrir la página o la app (unos 6 segundos), nunca al cambiar de sección.
+5. **Mensajes con el estilo de la app:** nunca `alert`, `confirm` ni `prompt` del navegador. Usar `docs/js/ui/mensajes/`: nota (se quita sola), advertencia (pregunta antes de borrar) y error (se queda hasta cerrarlo).
 
 Cómo se cumple:
 

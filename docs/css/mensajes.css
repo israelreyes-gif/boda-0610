@@ -1,0 +1,57 @@
+/* Mensajes: nota (abajo), advertencia y error (ventana centrada). */
+#aviso {
+  position: fixed;
+  inset: auto 16px calc(96px + env(safe-area-inset-bottom)) 16px;
+  width: auto;
+  height: fit-content;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--linea);
+  border-left: 5px solid var(--olivo);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  color: var(--tinta);
+  box-shadow: 0 8px 24px rgb(31 42 32 / 18%);
+  font-size: 15px;
+  font-weight: 500;
+  overflow: visible;
+  z-index: 3;
+}
+#aviso:empty { display: none; }
+#aviso svg { width: 26px; height: 26px; flex: none; color: var(--olivo); }
+
+.ventana {
+  width: min(calc(100% - 48px), 360px);
+  padding: 24px 20px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  text-align: center;
+  --acento: var(--tierra);
+  --acento-tenue: #f6eadf;
+}
+.ventana[data-tipo="error"] { --acento: var(--rojo); --acento-tenue: #f7e3e1; }
+.ventana::backdrop { background: rgb(16 21 15 / 55%); }
+.ventana h2 { margin: 12px 0 6px; }
+.ventana p { overflow-wrap: anywhere; }
+.redondel {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--acento-tenue);
+  color: var(--acento);
+}
+.redondel svg { width: 30px; height: 30px; }
+.ventana-botones { display: flex; gap: 10px; margin-top: 18px; }
+.ventana-botones button { flex: 1; }
+.ventana-botones .principal { background: var(--acento); border-color: var(--acento); }
+.ventana-botones .cancelar { background: var(--tarjeta); border-color: var(--linea); color: var(--tinta); }

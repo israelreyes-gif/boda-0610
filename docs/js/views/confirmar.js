@@ -5,12 +5,16 @@ import { formulario } from "../ui/formulario.js";
 import { enviarConfirmacion } from "../api/confirmacion.js";
 import { selectorAsistencia } from "./confirmar/selector.js";
 import { gracias } from "./confirmar/gracias.js";
+import { advertir } from "../ui/mensajes/advertencia.js";
 
 export function vistaConfirmar({ repintar }) {
   const selector = selectorAsistencia();
   const alEnviar = async ({ nombre, menu, mensaje }) => {
     const asiste = selector.valor();
-    if (asiste === null) throw new Error("Indica si vas a asistir");
+    if (asiste === null) {
+      advertir("Falta un dato", "Indica si vas a asistir.");
+      return;
+    }
     await enviarConfirmacion({ nombre, asiste, menu, mensaje });
     document.getElementById("vista").replaceChildren(...gracias(asiste, repintar));
   };

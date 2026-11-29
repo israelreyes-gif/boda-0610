@@ -1,6 +1,6 @@
 // Cuadrícula de fotos, por páginas.
 import { elemento } from "../../ui/dom.js";
-import { avisar } from "../../ui/aviso.js";
+import { mostrarError } from "../../ui/mensajes/error.js";
 import { crearCarrete } from "./carrete.js";
 import { miniatura } from "./miniatura.js";
 import { abrirVisor } from "./visor.js";
@@ -27,7 +27,7 @@ export function galeria(primera) {
     try {
       await carrete.cargarMas();
     } catch (e) {
-      avisar(e.message);
+      mostrarError(e.message);
     }
     mas.disabled = false;
   });

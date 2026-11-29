@@ -2,7 +2,7 @@
 import { elemento } from "../../ui/dom.js";
 import { campo } from "../../ui/campo.js";
 import { formulario } from "../../ui/formulario.js";
-import { avisar } from "../../ui/aviso.js";
+import { notificar } from "../../ui/mensajes/nota.js";
 import { verDetalles, guardarDetalles } from "../../api/detalles.js";
 
 export async function apartadoDetalles() {
@@ -10,7 +10,7 @@ export async function apartadoDetalles() {
   const texto = (etiqueta, name, extra = {}) => campo(etiqueta, { name, value: d[name], maxlength: 120, ...extra });
   const guardar = async (datos) => {
     await guardarDetalles(datos);
-    avisar("Guardado");
+    notificar("Guardado");
   };
   return [
     elemento("h2", {}, "Lo que ven los invitados"),
