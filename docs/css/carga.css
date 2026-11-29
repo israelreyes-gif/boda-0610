@@ -30,4 +30,8 @@
 #carga .portada h1 { font-size: var(--nombre); }
 #carga img { width: 100%; max-width: 440px; height: auto; max-height: 34vh; }
 #carga.fuera { opacity: 0; pointer-events: none; }
+/* En vertical sube un poco: en iPhone la app empieza bajo la barra de la hora y quedaba baja. */
+@media (orientation: portrait) {
+  #carga { padding-bottom: calc(8px + 10vh); }
+}
 @keyframes caducar { to { visibility: hidden; } }
