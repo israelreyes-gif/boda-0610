@@ -4,6 +4,9 @@ html, body {
   inset: 0;
   overflow: hidden;
   overscroll-behavior: none;
+}
+/* Sin zoom por pellizco ni por doble toque. En cada elemento, porque no se hereda. */
+*, *::before, *::after {
   touch-action: pan-x pan-y;
 }
 /* La página no se mueve: solo se desplaza el contenido. */
