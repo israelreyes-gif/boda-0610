@@ -13,6 +13,8 @@ Tenerlas en cuenta **siempre**, en cada pantalla o función nueva.
 
 1. **Sin pellizco:** no se puede ampliar con dos dedos ni con doble toque.
 2. **Sin rebote:** la página no se estira al llegar arriba o abajo. Solo se desplaza el contenido.
+3. **Siempre actualizada:** cada apertura descarga la app de nuevo. La copia guardada es solo para cuando no hay conexión.
+4. **Animación de los novios:** sale solo al abrir la página o la app (unos 6 segundos), nunca al cambiar de sección.
 
 Cómo se cumple:
 
@@ -21,6 +23,9 @@ Cómo se cumple:
 - `docs/js/gestos/`: bloquea el pellizco y el rebote en iPhone.
 - Una zona nueva con desplazamiento propio necesita `overflow-y: auto` y `overscroll-behavior: none`.
 - Los campos de texto usan letra de 16 px o más, para que iPhone no amplíe al escribir.
+- `docs/sw.js`: pide cada fichero a la red, sin usar la caché del navegador.
+- `docs/img/novios.svg`: el dibujo animado. Si cambia su duración, cambiarla también en `docs/js/carga.js`.
+- `docs/js/carga.js` y `docs/css/carga.css`: quitan la animación cuando termina y la app está lista (máximo 15 segundos).
 
 ## Secretos del Worker
 

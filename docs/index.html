@@ -11,6 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
   <link rel="icon" href="icons/icon-192.png?v=2">
+  <link rel="preload" as="image" href="img/novios.svg">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/base.css">
@@ -21,11 +22,14 @@
   <link rel="stylesheet" href="css/couple.css">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/gestos.css">
+  <link rel="stylesheet" href="css/carga.css">
 </head>
 <body>
+  <div id="carga" aria-hidden="true"><img src="img/novios.svg" alt="" width="372" height="170" onload="this.dataset.inicio = performance.now()"></div>
   <main id="vista"></main>
   <nav id="menu" aria-label="Secciones" hidden></nav>
   <div id="aviso" role="status" aria-live="polite"></div>
+  <script type="module" src="js/carga.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

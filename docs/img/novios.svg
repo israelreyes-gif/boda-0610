@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 0 372 170" width="372" height="170">
+<!-- Animación de apertura: la novia llega junto al novio y sale un corazón. Dura 6 s. -->
+<style>
+.s{animation:s 6s linear both}
+.w{animation:w 6s linear both}
+.b{animation:b 6s ease-in-out both}
+.h{animation:h 6s ease-out both}
+.m{opacity:0;animation:m 6s ease-out both}
+@keyframes s{0%{opacity:0}5%,100%{opacity:1}}
+@keyframes w{0%{transform:translateX(0)}60%,100%{transform:translateX(145px)}}
+@keyframes b{0%,10%,20%,30%,40%,50%,60%,100%{transform:translateY(0)}5%,15%,25%,35%,45%,55%{transform:translateY(-4px)}}
+@keyframes h{0%,60%{transform:scale(0)}68%{transform:scale(1.3)}73%{transform:scale(.95)}78%{transform:scale(1.15)}83%,100%{transform:scale(1)}}
+@keyframes m{0%,68%{opacity:0;transform:translateY(10px)}76%{opacity:1}94%,100%{opacity:0;transform:translateY(-22px)}}
+</style>
+<ellipse cx="180" cy="153" rx="165" ry="6" fill="#e6eadf"/>
+<g class="s">
+<!-- Novio -->
+<g transform="translate(238 150)">
+<rect x="-12" y="-14" width="9" height="14" rx="4" fill="#1f2a20"/><rect x="3" y="-14" width="9" height="14" rx="4" fill="#1f2a20"/>
+<rect x="-18" y="-52" width="36" height="42" rx="14" fill="#3a463b"/><path d="M-7 -50L0 -32L7 -50Z" fill="#fff"/>
+<circle cx="25" cy="-74" r="5" fill="#e9bd9c"/><circle cy="-76" r="26" fill="#f2cdaf"/>
+<path d="M-25.5 -71A26 26 0 0 0 25.5 -71C21 -68 17 -63 9 -65C3 -68 -11 -68 -16 -63C-21 -64 -23 -68 -25.5 -71Z" fill="#5a4032" opacity=".28"/>
+<g fill="#4a3426" opacity=".55"><circle cx="-21" cy="-66" r=".7"/><circle cx="-18" cy="-60" r=".7"/><circle cx="-13" cy="-57" r=".7"/><circle cx="-8" cy="-54" r=".7"/><circle cx="-2" cy="-52.5" r=".7"/><circle cx="4" cy="-54" r=".7"/><circle cx="10" cy="-56" r=".7"/><circle cx="15" cy="-60" r=".7"/><circle cx="20" cy="-63" r=".7"/><circle cx="-15" cy="-62" r=".7"/><circle cx="-3" cy="-56" r=".7"/><circle cx="8" cy="-61" r=".7"/><circle cx="2" cy="-58" r=".7"/><circle cx="-9" cy="-65.5" r=".7"/><circle cx="-3" cy="-66" r=".7"/><circle cx="3" cy="-65.5" r=".7"/></g>
+<path d="M5 -97Q16 -95 20 -85" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+<path d="M-16 -81Q-12 -83.5 -8 -81M2 -81Q6 -83.5 10 -81" fill="none" stroke="#4a3426" stroke-width="2" stroke-linecap="round"/>
+<g fill="#1f2a20"><circle cx="-12" cy="-74" r="3"/><circle cx="6" cy="-74" r="3"/></g>
+<g fill="#e89a8d" opacity=".8"><circle cx="-19" cy="-69" r="3.5"/><circle cx="14" cy="-69" r="3.5"/></g>
+<path d="M-9 -62Q-3 -57 3 -62" fill="none" stroke="#1f2a20" stroke-width="2" stroke-linecap="round"/>
+<path d="M-7 -49L0 -45L7 -49V-41L0 -45L-7 -41Z" fill="#d96c8a"/>
+</g>
+<!-- Novia -->
+<g transform="translate(40 150)"><g class="w"><g class="b">
+<circle cx="-18" cy="-92" r="13" fill="#8a5a36"/>
+<path d="M-12 -98C-44 -88 -42 -52 -40 -34C-26 -44 -18 -56 -14 -66Z" fill="#dfe5d8"/>
+<path d="M-14 -54Q0 -60 14 -54L30 -6Q0 8 -30 -6Z" fill="#fff" stroke="#c9d3bf" stroke-width="1.5"/>
+<circle cy="-76" r="26" fill="#f6d5bb"/>
+<path d="M-26 -74C-30 -112 28 -114 26 -80C10 -84 2 -96 -2 -98C-8 -86 -18 -78 -26 -74Z" fill="#8a5a36"/>
+<g fill="#1f2a20"><circle cx="-5" cy="-73" r="3"/><circle cx="13" cy="-73" r="3"/></g>
+<g fill="#e89a8d"><circle cx="-12" cy="-65" r="4"/><circle cx="19" cy="-65" r="4"/></g>
+<path d="M0 -63Q5 -58 10 -63" fill="none" stroke="#1f2a20" stroke-width="2" stroke-linecap="round"/>
+<g fill="#d96c8a"><circle cx="17" cy="-37" r="7"/><circle cx="25" cy="-31" r="5"/></g><circle cx="17" cy="-37" r="3" fill="#fbdde5"/>
+</g></g></g>
+<!-- Corazones -->
+<g transform="translate(212 24)"><path class="h" d="M0 14C-24 -2 -20 -18 -9 -18C-4 -18 0 -13 0 -9C0 -13 4 -18 9 -18C20 -18 24 -2 0 14Z" fill="#d6504a"/></g>
+<g fill="#d6504a">
+<g transform="translate(170 40) scale(.4)"><path class="m" d="M0 14C-24 -2 -20 -18 -9 -18C-4 -18 0 -13 0 -9C0 -13 4 -18 9 -18C20 -18 24 -2 0 14Z"/></g>
+<g transform="translate(258 36) scale(.5)"><path class="m" d="M0 14C-24 -2 -20 -18 -9 -18C-4 -18 0 -13 0 -9C0 -13 4 -18 9 -18C20 -18 24 -2 0 14Z"/></g>
+</g>
+</g>
+</svg>

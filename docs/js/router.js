@@ -42,5 +42,5 @@ export function iniciarRouter() {
     document.getElementById("vista").scrollTop = 0;
     pintar();
   });
-  pintar();
+  return pintar();
 }

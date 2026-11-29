@@ -1,4 +1,5 @@
-// Service worker: primero la red; si no hay conexión, la copia guardada.
+// Service worker: descarga todo de nuevo en cada apertura (ver README).
+// La copia guardada solo se usa si no hay conexión.
 const CACHE = "boda-v1";
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -17,7 +18,7 @@ self.addEventListener("fetch", (e) => {
   // Solo los ficheros de la app; la API nunca se guarda.
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   e.respondWith(
-    fetch(request, { cache: "no-cache" })
+    fetch(request, { cache: "reload" })
       .then((respuesta) => {
         if (respuesta.ok) {
           const copia = respuesta.clone();
