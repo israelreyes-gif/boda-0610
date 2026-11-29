@@ -9,6 +9,17 @@ const TABLAS = [
     menu TEXT NOT NULL DEFAULT '',
     mensaje TEXT NOT NULL DEFAULT ''
   )`,
+  `CREATE TABLE IF NOT EXISTS respuestas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    nombre_clave TEXT NOT NULL UNIQUE,
+    estado TEXT NOT NULL,
+    menu TEXT NOT NULL DEFAULT '',
+    mensaje TEXT NOT NULL DEFAULT '',
+    invitado_id INTEGER,
+    separada INTEGER NOT NULL DEFAULT 0,
+    momento INTEGER NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS tareas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     titulo TEXT NOT NULL,

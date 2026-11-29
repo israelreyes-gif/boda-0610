@@ -28,6 +28,15 @@ Cómo se cumple:
 - `docs/img/novios.svg`: el dibujo animado. Si cambia su duración, cambiarla también en `docs/js/carga.js`.
 - `docs/js/carga.js` y `docs/css/carga.css`: quitan la animación cuando termina y la app está lista (máximo 15 segundos).
 
+## Invitados
+
+- **Mi lista** la escriben los novios. El contador de confirmados sale de ella.
+- Lo que envían los invitados es una **respuesta**. Si el nombre coincide con la lista (sin mirar mayúsculas ni tildes) se une sola; si no, queda **por unir**.
+- Al unir una respuesta, la app la recuerda: si esa persona vuelve a responder, se actualiza su ficha.
+- Separar una respuesta impide que se vuelva a unir sola.
+- Quitar a un invitado borra también sus respuestas unidas.
+- En la ficha se anota lo que digan de palabra. Una respuesta sin menú o sin mensaje no borra lo anotado.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

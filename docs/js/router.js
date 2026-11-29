@@ -15,7 +15,7 @@ let turno = 0;
 
 export async function pintar() {
   const miTurno = ++turno;
-  const [seccion = "inicio", apartado] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const [seccion = "inicio", apartado, detalle] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const destino = document.getElementById("vista");
   const conAcceso = leer("codigo") || leer("pin");
 
@@ -29,7 +29,7 @@ export async function pintar() {
   destino.replaceChildren(elemento("p", { class: "suave centro" }, "Cargando…"));
   let contenido;
   try {
-    contenido = await VISTAS[nombre]({ apartado, repintar: pintar });
+    contenido = await VISTAS[nombre]({ apartado, detalle, repintar: pintar });
   } catch (e) {
     contenido = vistaError(e, pintar);
   }

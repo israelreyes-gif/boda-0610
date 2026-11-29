@@ -7,6 +7,7 @@ import { apartadoInvitados } from "./invitados.js";
 import { apartadoTareas } from "./tareas.js";
 import { apartadoDetalles } from "./detalles.js";
 import { apartadoFotos } from "./fotos.js";
+import { fichaInvitado } from "./ficha.js";
 
 const APARTADOS = {
   invitados: apartadoInvitados,
@@ -15,9 +16,10 @@ const APARTADOS = {
   detalles: apartadoDetalles,
 };
 
-export async function vistaNovios({ apartado, repintar }) {
+export async function vistaNovios({ apartado, detalle, repintar }) {
   if (!leer("pin")) return entradaPin(repintar);
   const actual = APARTADOS[apartado] ? apartado : "invitados";
+  if (actual === "invitados" && detalle) return fichaInvitado({ detalle, repintar });
   const salir = () => {
     borrar("pin");
     location.hash = "#/inicio";
