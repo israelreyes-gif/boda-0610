@@ -11,7 +11,7 @@ export async function codigoInvitados(repintar) {
   const cambiar = async ({ codigo }) => {
     const si = await preguntar(
       "¿Cambiar el código?",
-      "Todos los invitados tendrán que escribir el nuevo para entrar.",
+      "Los invitados tendrán que usar el nuevo y habrá que volver a imprimir el cartel de las mesas.",
       "Cambiar",
     );
     if (!si) return;

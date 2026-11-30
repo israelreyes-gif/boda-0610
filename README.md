@@ -75,6 +75,14 @@ Cómo se cumple:
 - Una canción repetida no se duplica: suma un corazón y conserva el primer enlace. Cada móvil de invitado puede añadir hasta 15.
 - Quién pide cada canción solo lo ven los novios.
 
+## Cartel de mesa con QR
+
+- **Novios → Gestión → Cartel para las mesas**: genera una hoja A4 con 4 carteles para imprimir.
+- El QR abre la app con el código tras `#entrar=` (esa parte no se envía al servidor de la página) y se entra sin escribirlo. Quien tenga el cartel puede entrar.
+- Si se cambia el código, los carteles impresos dejan de valer.
+- El QR se calcula en el móvil con `docs/js/vendor/qrcode.js` ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4, licencia MIT, sin modificar).
+- El dibujo es `docs/img/novios-quietos.svg`, la escena final de la apertura: si cambia `novios.svg`, hay que actualizarlo.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

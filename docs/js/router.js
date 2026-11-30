@@ -1,5 +1,7 @@
 // Cambia de pantalla según la dirección (#/inicio, #/novios/tareas…).
 import { leer } from "./store.js";
+import { entrarPorQr } from "./entrada-qr.js";
+import { mostrarError } from "./ui/mensajes/error.js";
 import { pintarMenu, ocultarMenu } from "./ui/menu.js";
 import { elemento } from "./ui/dom.js";
 import { vistaAcceso } from "./views/acceso.js";
@@ -50,10 +52,17 @@ export async function pintar() {
   pintada = fallo ? undefined : location.hash;
 }
 
+// Antes de pintar se mira si la dirección viene del QR de las mesas.
+async function abrir() {
+  const aviso = await entrarPorQr();
+  await pintar();
+  if (aviso) mostrarError(aviso, "No se ha podido entrar");
+}
+
 export function iniciarRouter() {
   window.addEventListener("hashchange", () => {
     document.getElementById("vista").scrollTop = 0;
-    pintar();
+    abrir();
   });
-  return pintar();
+  return abrir();
 }

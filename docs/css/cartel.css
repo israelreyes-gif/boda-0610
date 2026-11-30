@@ -1,0 +1,2 @@
+/* Muestra del cartel de mesa. */
+canvas.cartel { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; flex: none; border: 1px solid var(--linea); border-radius: var(--radio); }

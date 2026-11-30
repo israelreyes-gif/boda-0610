@@ -8,6 +8,7 @@ import { apartadoTareas } from "./tareas.js";
 import { apartadoDetalles } from "./detalles.js";
 import { apartadoFotos } from "./fotos.js";
 import { apartadoGestion } from "./gestion.js";
+import { vistaCartel } from "./cartel/vista.js";
 import { fichaInvitado } from "./ficha.js";
 import { fichaMesa } from "./mesas/ficha.js";
 import { nuevaMesa } from "./mesas/nueva.js";
@@ -33,6 +34,7 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
   if (actual === "detalles" && detalle === "momento-nuevo") return nuevoMomento();
   if (actual === "detalles" && /^momento-\d+$/.test(detalle)) return fichaMomento({ detalle });
   if (actual === "tareas" && detalle === "nueva") return nuevaTarea();
+  if (actual === "gestion" && detalle === "cartel") return vistaCartel();
   if (actual === "tareas" && /^\d+$/.test(detalle)) return fichaTarea({ detalle, repintar });
   return [
     elemento("h1", {}, "Nuestra boda"),
