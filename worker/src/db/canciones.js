@@ -6,7 +6,7 @@ const IGUAL = "titulo_clave = ?1 AND (?2 = '' OR artista_clave = '' OR artista_c
 export async function todas(db, movil) {
   const { results } = await db
     .prepare(
-      `SELECT c.id, c.titulo, c.artista, c.quien, COUNT(v.movil) AS votos, MAX(v.movil = ?) AS mia
+      `SELECT c.id, c.titulo, c.artista, c.quien, c.enlace, COUNT(v.movil) AS votos, MAX(v.movil = ?) AS mia
        FROM canciones c LEFT JOIN votos v ON v.cancion_id = c.id
        GROUP BY c.id ORDER BY votos DESC, c.id`,
     )
@@ -26,15 +26,20 @@ export async function igual(db, { tituloClave, artistaClave }) {
 export async function insertar(db, c, topeMovil, topeTotal) {
   const r = await db
     .prepare(
-      `INSERT INTO canciones (titulo_clave, artista_clave, titulo, artista, quien, movil)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6
+      `INSERT INTO canciones (titulo_clave, artista_clave, titulo, artista, quien, movil, enlace)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?9
        WHERE NOT EXISTS (SELECT 1 FROM canciones WHERE ${IGUAL})
          AND (SELECT COUNT(*) FROM canciones WHERE movil = ?6) < ?7
          AND (SELECT COUNT(*) FROM canciones) < ?8`,
     )
-    .bind(c.tituloClave, c.artistaClave, c.titulo, c.artista, c.quien, c.movil, topeMovil, topeTotal)
+    .bind(c.tituloClave, c.artistaClave, c.titulo, c.artista, c.quien, c.movil, topeMovil, topeTotal, c.enlace)
     .run();
   return r.meta.changes > 0;
+}
+
+// Las pedidas antes de que el enlace fuera obligatorio lo reciben al repetirse.
+export async function completarEnlace(db, id, enlace) {
+  await db.prepare("UPDATE canciones SET enlace = ? WHERE id = ? AND enlace = ''").bind(enlace, id).run();
 }
 
 export async function eliminar(db, id) {

@@ -3,8 +3,8 @@ import { elemento } from "../../../ui/dom.js";
 import { notificar } from "../../../ui/mensajes/nota.js";
 import { mostrarError } from "../../../ui/mensajes/error.js";
 
-const linea = ({ titulo, artista, votos }, n) =>
-  `${n + 1}. ${[titulo, artista].filter(Boolean).join(" - ")} (♥ ${votos})`;
+const linea = ({ titulo, artista, votos, enlace }, n) =>
+  [`${n + 1}. ${[titulo, artista].filter(Boolean).join(" - ")} (♥ ${votos})`, enlace].filter(Boolean).join(" ");
 
 export function botonCopiar(canciones) {
   const copiar = async () => {

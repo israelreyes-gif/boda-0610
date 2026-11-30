@@ -16,6 +16,7 @@ export async function listaCanciones(repintar) {
     ...cabecera(),
     !abiertas && elemento("p", { class: "tarjeta centro" }, "Los invitados todavía no pueden pedir canciones."),
     elemento("a", { class: "boton", href: "#/canciones/pedir" }, "+ Pedir una canción"),
+    canciones.some((c) => c.enlace) && elemento("p", { class: "suave centro" }, "Toca el disco para escucharla."),
     canciones.length
       ? elemento("ul", { class: "lista" }, canciones.map((c) => fila(c, repintar)))
       : elemento("p", { class: "suave centro" }, "Todavía no hay canciones. ¡Estrena la lista!"),

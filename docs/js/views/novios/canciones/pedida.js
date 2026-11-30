@@ -1,11 +1,12 @@
 // Una canción pedida, con quién la pide, escucharla y borrarla.
 import { elemento } from "../../../ui/dom.js";
 import { botonBorrarCancion } from "./borrar.js";
-
-const buscar = (texto) => `https://www.youtube.com/results?search_query=${encodeURIComponent(texto)}`;
+import { buscarEnYouTube } from "../../../lib/enlaces.js";
 
 export function pedida(cancion, repintar) {
-  const { titulo, artista, quien, votos } = cancion;
+  const { titulo, artista, quien, votos, enlace } = cancion;
+  // Sin enlace (pedidas antes de ser obligatorio), se busca en YouTube.
+  const escuchar = enlace || buscarEnYouTube(`${titulo} ${artista}`.trim());
   const detalle = [artista, `la pide ${quien || "alguien"}`].filter(Boolean).join(" · ");
   return elemento(
     "li",
@@ -21,7 +22,7 @@ export function pedida(cancion, repintar) {
       { class: "acciones" },
       elemento(
         "a",
-        { class: "boton secundario", href: buscar(`${titulo} ${artista}`.trim()), target: "_blank", rel: "noopener noreferrer" },
+        { class: "boton secundario", href: escuchar, target: "_blank", rel: "noopener noreferrer" },
         "Escuchar ↗",
       ),
       botonBorrarCancion(cancion, repintar),

@@ -70,7 +70,9 @@ Cómo se cumple:
 
 - Los invitados entran desde Inicio (**Pide tu canción**) cuando los novios marcan **Detalles → Canciones → Abrir a los invitados**.
 - Un corazón por canción y móvil (`docs/js/lib/movil.js`): no hay usuarios, así que dos móviles son dos votos.
-- Una canción repetida no se duplica: suma un corazón. Cada móvil de invitado puede añadir hasta 15.
+- Para pedir una son obligatorios la canción, el nombre y un enlace de YouTube o Spotify (solo esos sitios; lo comprueba `worker/src/canciones/enlace.js`).
+- Se escucha tocando el disco, que abre ese enlace.
+- Una canción repetida no se duplica: suma un corazón y conserva el primer enlace. Cada móvil de invitado puede añadir hasta 15.
 - Quién pide cada canción solo lo ven los novios.
 
 ## Álbum de fotos

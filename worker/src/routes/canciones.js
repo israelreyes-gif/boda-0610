@@ -28,6 +28,7 @@ export async function pedir({ request, db, rol }) {
   const guardada = await tabla.igual(db, cancion);
   if (!guardada) throw new HttpError("Ya no se pueden pedir más canciones desde este móvil", 429);
   await poner(db, guardada.id, cancion.movil); // quien la pide le da su corazón
+  await tabla.completarEnlace(db, guardada.id, cancion.enlace); // si ya tiene uno, se queda
   return json({ repetida: !nueva }, nueva ? 201 : 200);
 }
 
