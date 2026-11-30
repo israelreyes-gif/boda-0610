@@ -77,7 +77,7 @@ Cómo se cumple:
 
 ## Cartel de mesa con QR
 
-- **Novios → Gestión → Cartel para las mesas**: genera una hoja A4 con 4 carteles para imprimir.
+- **Novios → Detalles → Cartel**: genera una hoja A4 con 4 carteles para imprimir.
 - El QR abre la app con el código tras `#entrar=` (esa parte no se envía al servidor de la página) y se entra sin escribirlo. Quien tenga el cartel puede entrar.
 - Si se cambia el código, los carteles impresos dejan de valer.
 - El QR se calcula en el móvil con `docs/js/vendor/qrcode.js` ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4, licencia MIT, sin modificar).
