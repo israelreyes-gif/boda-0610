@@ -5,7 +5,8 @@ import { HttpError } from "../http/errors.js";
 import * as tabla from "../db/canciones.js";
 import { poner } from "../db/votos.js";
 import { estanAbiertas, abrirCanciones } from "../db/canciones-abiertas.js";
-import { leerCancion, leerMovil } from "../canciones/leer.js";
+import { leerCancion } from "../canciones/leer.js";
+import { leerMovil } from "../lib/movil.js";
 import { exigirAbiertas } from "../canciones/permiso.js";
 
 const TOPE_TOTAL = 500;

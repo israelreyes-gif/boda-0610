@@ -2,20 +2,10 @@
 .subida { display: flex; flex-direction: column; gap: 10px; }
 .subida .tarjeta, .bloque { display: flex; flex-direction: column; gap: 8px; }
 .subida .barra { margin: 0; }
-.rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-.rejilla .mini {
-  aspect-ratio: 1;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: var(--olivo-claro);
-  overflow: hidden;
-}
+.rejilla .mini { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; width: auto; min-height: 0; border: 0; border-radius: 0; }
+.rejilla .mini.rota .marco { background: var(--linea); }
 .bloque .opciones button { padding: 0 8px; font-size: 14px; }
-.mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mini img:not([src]) { visibility: hidden; }
-.mini.rota { background: var(--linea); }
 .visor {
   position: fixed;
   inset: 0;
@@ -33,7 +23,10 @@
 .visor-foto { position: relative; flex: 1; min-height: 0; display: flex; }
 .visor-foto p { margin: auto; text-align: center; }
 .visor-foto p:empty { display: none; }
-.visor-foto img { width: 100%; height: 100%; object-fit: contain; }
+/* La polaroid se ajusta a la forma de la foto, sin recortarla. */
+.polaroid-grande { width: fit-content; margin: auto; padding: 12px 12px 4px; background: #fff; transform: rotate(-1deg); }
+.polaroid-grande img { display: block; max-width: calc(100vw - 48px); max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+.polaroid-grande figcaption { width: 0; min-width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 6px 0; font: 600 24px/1.15 var(--titulo); font-variant-numeric: lining-nums; color: var(--tinta); text-align: center; }
 .visor-foto .flecha {
   position: absolute;
   top: 50%;

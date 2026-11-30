@@ -83,6 +83,13 @@ Cómo se cumple:
 - El QR se calcula en el móvil con `docs/js/vendor/qrcode.js` ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4, licencia MIT, sin modificar).
 - El dibujo es `docs/img/novios-quietos.svg`, la escena final de la apertura: si cambia `novios.svg`, hay que actualizarlo.
 
+## Retos de fotos
+
+- Los invitados entran desde Inicio (**Retos de fotos**) cuando los novios marcan **Detalles → Retos → Abrir a los invitados**.
+- Cada reto es una polaroid: al tocarla se elige o se hace la foto, que va al álbum con el nombre del reto debajo.
+- Lo completado se cuenta por móvil. La copia que se ve en el reto se guarda en ese móvil, así que funciona aunque los invitados no puedan ver el álbum.
+- Si los novios borran una foto, el reto vuelve a quedar pendiente. Si borran un reto, sus fotos siguen en el álbum.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

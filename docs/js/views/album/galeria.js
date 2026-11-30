@@ -1,4 +1,4 @@
-// Cuadrícula de fotos, por páginas.
+// Las fotos en polaroids, de dos en dos y por páginas.
 import { elemento } from "../../ui/dom.js";
 import { mostrarError } from "../../ui/mensajes/error.js";
 import { crearCarrete } from "./carrete.js";
@@ -9,13 +9,13 @@ export function galeria(primera) {
   if (!primera.fotos.length) return [elemento("p", { class: "suave centro" }, "Todavía no hay fotos.")];
 
   const carrete = crearCarrete(primera);
-  const rejilla = elemento("div", { class: "rejilla" });
+  const rejilla = elemento("div", { class: "polaroids rejilla" });
   const mas = elemento("button", { class: "secundario", type: "button" }, "Ver más fotos");
   const cuadros = new Map();
 
   const poner = (ids) => {
     for (const id of ids) {
-      cuadros.set(id, miniatura(id, () => abrirVisor(carrete, id)));
+      cuadros.set(id, miniatura(id, carrete.reto(id), () => abrirVisor(carrete, id)));
       rejilla.append(cuadros.get(id));
     }
     mas.hidden = !carrete.hayMas;

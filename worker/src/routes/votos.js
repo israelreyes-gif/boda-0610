@@ -2,7 +2,7 @@
 import { json } from "../http/response.js";
 import { HttpError } from "../http/errors.js";
 import * as votos from "../db/votos.js";
-import { leerMovil } from "../canciones/leer.js";
+import { leerMovil } from "../lib/movil.js";
 import { exigirAbiertas } from "../canciones/permiso.js";
 
 async function cambiar({ db, rol, id, partes }, cambio) {

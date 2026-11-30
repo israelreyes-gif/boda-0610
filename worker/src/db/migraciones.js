@@ -1,6 +1,8 @@
 // Columnas añadidas después de crear una tabla. Los datos que ya hay se conservan.
 const COLUMNAS = [
   ["invitados", "mesa_id", "INTEGER"],
+  ["fotos", "reto_id", "INTEGER"],
+  ["fotos", "movil", "TEXT NOT NULL DEFAULT ''"],
   ["canciones", "enlace", "TEXT NOT NULL DEFAULT ''"],
   ["tareas", "notas", "TEXT NOT NULL DEFAULT ''"],
   ["tareas", "enlace", "TEXT NOT NULL DEFAULT ''"],

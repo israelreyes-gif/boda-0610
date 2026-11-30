@@ -1,0 +1,9 @@
+/* Retos de fotos: tarjetas y gestión. */
+.reto label { position: relative; display: flex; flex-direction: column; gap: 0; cursor: pointer; }
+.reto label:focus-within { outline: 2px solid var(--olivo); outline-offset: 4px; }
+.reto .selector { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; opacity: 0; }
+.reto .hueco { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--tierra); font-weight: 600; font-size: 14px; }
+.reto .hueco .dibujo { width: 44px; height: 44px; }
+.reto .sello { position: absolute; top: 6px; right: 6px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--olivo); color: #fff; font-weight: 600; }
+.reto-gestion .acciones button { flex: 1; min-height: 42px; padding: 0 4px; font-size: 14px; }
+.cuantas { flex: none; }

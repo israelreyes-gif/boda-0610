@@ -10,11 +10,12 @@ import { vistaConfirmar } from "./views/confirmar.js";
 import { vistaAlbum } from "./views/album.js";
 import { vistaHorario } from "./views/horario.js";
 import { vistaCanciones } from "./views/canciones.js";
+import { vistaRetos } from "./views/retos.js";
 import { vistaNovios } from "./views/novios/zona.js";
 import { vistaError } from "./views/error.js";
 
-const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, canciones: vistaCanciones, album: vistaAlbum, novios: vistaNovios };
-const DENTRO_DE_INICIO = ["confirmar", "horario", "canciones"];
+const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, canciones: vistaCanciones, retos: vistaRetos, album: vistaAlbum, novios: vistaNovios };
+const DENTRO_DE_INICIO = ["confirmar", "horario", "canciones", "retos"];
 
 let turno = 0;
 let pintada; // dirección de la pantalla que se ve

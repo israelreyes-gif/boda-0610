@@ -1,15 +1,17 @@
-// Apartado de detalles: datos de la boda, horario del día, canciones y cartel de mesa.
+// Apartado de detalles: datos de la boda, horario, canciones, retos y cartel de mesa.
 import { subapartados } from "./subapartados.js";
 import { datosBoda } from "./datos-boda.js";
 import { listaHorario } from "./horario/lista.js";
 import { gestionCanciones } from "./canciones/lista.js";
 import { cartelMesas } from "./cartel/vista.js";
+import { listaRetos } from "./retos/lista.js";
 
-const PARTES = { datos: datosBoda, horario: listaHorario, canciones: gestionCanciones, cartel: cartelMesas };
+const PARTES = { datos: datosBoda, horario: listaHorario, canciones: gestionCanciones, retos: listaRetos, cartel: cartelMesas };
 const OPCIONES = [
   ["datos", "Datos", "#/novios/detalles"],
   ["horario", "Horario", "#/novios/detalles/horario"],
   ["canciones", "Canciones", "#/novios/detalles/canciones"],
+  ["retos", "Retos", "#/novios/detalles/retos"],
   ["cartel", "Cartel", "#/novios/detalles/cartel"],
 ];
 

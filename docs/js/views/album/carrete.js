@@ -3,12 +3,14 @@ import { listarFotos } from "../../api/fotos.js";
 
 export function crearCarrete({ fotos, hayMas }) {
   const ids = fotos.map((f) => f.id);
+  const retos = new Map(fotos.map((f) => [f.id, f.reto])); // el reto de cada foto, si es de uno
   let ultima = ids.at(-1);
   let quedan = hayMas;
   let pendiente = null;
 
   const carrete = {
     ids,
+    reto: (id) => retos.get(id) || "",
     alAnadir: () => {},
     alQuitar: () => {},
     get hayMas() {
@@ -18,6 +20,7 @@ export function crearCarrete({ fotos, hayMas }) {
     cargarMas() {
       pendiente ||= listarFotos(ultima)
         .then((pagina) => {
+          pagina.fotos.forEach((f) => retos.set(f.id, f.reto));
           const nuevas = pagina.fotos.map((f) => f.id);
           ids.push(...nuevas);
           ultima = nuevas.at(-1) || ultima;

@@ -6,6 +6,7 @@ import { dibujo } from "../../ui/dibujos.js";
 const ACCESOS = [
   ["horario", "Horario del día", "anillos", "#/horario"],
   ["canciones", "Pide tu canción", "musica", "#/canciones"],
+  ["retos", "Retos de fotos", "camara", "#/retos"],
 ];
 
 export function accesos(detalles) {
@@ -13,7 +14,7 @@ export function accesos(detalles) {
   if (!abiertos.length) return null;
   return elemento(
     "div",
-    { class: "accesos" },
+    { class: abiertos.length > 2 ? "accesos juntos" : "accesos" },
     abiertos.map(([clave, texto, icono, href]) =>
       elemento(
         "a",

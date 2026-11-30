@@ -13,7 +13,9 @@ export function abrirVisor(carrete, primera) {
   const imagen = elemento("img", { alt: "Foto de la boda" });
   const botones = elemento("div", { class: "visor-botones" });
   const [anterior, siguiente] = flechas(mover);
-  const marco = elemento("div", { class: "visor-foto" }, mensaje, imagen, anterior, siguiente);
+  const pie = elemento("figcaption", {});
+  const polaroid = elemento("figure", { class: "polaroid-grande" }, imagen, pie);
+  const marco = elemento("div", { class: "visor-foto" }, mensaje, polaroid, anterior, siguiente);
   const visor = elemento("dialog", { class: "visor" }, marco, botones);
   const cerrar = () => visor.close();
   let actual = primera;
@@ -27,13 +29,14 @@ export function abrirVisor(carrete, primera) {
       elemento("button", { type: "button", onClick: cerrar }, "Cerrar"),
       ...(leer("pin") ? [botonBorrar(id, () => borrada(id))] : []),
     );
-    imagen.hidden = true;
+    polaroid.hidden = true;
     mensaje.textContent = "Cargando…";
     try {
       const direccion = await grandes.pedir(id);
       if (actual !== id || !visor.open) return;
       imagen.src = direccion;
-      imagen.hidden = false;
+      pie.textContent = carrete.reto(id);
+      polaroid.hidden = false;
       mensaje.textContent = "";
       // La de al lado se va descargando para que salga antes.
       const proxima = carrete.ids[carrete.ids.indexOf(id) + 1];
@@ -52,7 +55,7 @@ export function abrirVisor(carrete, primera) {
         await carrete.cargarMas();
       } catch (e) {
         mensaje.textContent = e.message;
-        imagen.hidden = true;
+        polaroid.hidden = true;
         return;
       }
     }

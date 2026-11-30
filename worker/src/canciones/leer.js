@@ -1,13 +1,9 @@
-// Comprueba una petición de canción y el identificador del móvil.
+// Comprueba una petición de canción.
 // Canción, nombre y enlace son obligatorios; el artista no.
 import { HttpError } from "../http/errors.js";
 import { limpiar, claveNombre } from "../lib/texto.js";
 import { leerEnlace } from "./enlace.js";
-
-export function leerMovil(valor) {
-  if (typeof valor !== "string" || !/^[a-z0-9-]{8,40}$/.test(valor)) throw new HttpError("Datos no válidos");
-  return valor;
-}
+import { leerMovil } from "../lib/movil.js";
 
 export function leerCancion(datos) {
   const titulo = limpiar(datos.titulo, 80);

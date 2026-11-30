@@ -13,6 +13,8 @@ import { fichaMesa } from "./mesas/ficha.js";
 import { nuevaMesa } from "./mesas/nueva.js";
 import { fichaMomento } from "./horario/ficha.js";
 import { nuevoMomento } from "./horario/nuevo.js";
+import { fichaReto } from "./retos/ficha.js";
+import { nuevoReto } from "./retos/nuevo.js";
 import { fichaTarea } from "./ficha-tarea.js";
 import { nuevaTarea } from "./nueva-tarea.js";
 
@@ -32,6 +34,8 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
   if (actual === "invitados" && /^mesa-\d+$/.test(detalle)) return fichaMesa({ detalle, repintar });
   if (actual === "detalles" && detalle === "momento-nuevo") return nuevoMomento();
   if (actual === "detalles" && /^momento-\d+$/.test(detalle)) return fichaMomento({ detalle });
+  if (actual === "detalles" && detalle === "reto-nuevo") return nuevoReto();
+  if (actual === "detalles" && /^reto-\d+$/.test(detalle)) return fichaReto({ detalle });
   if (actual === "tareas" && detalle === "nueva") return nuevaTarea();
   if (actual === "tareas" && /^\d+$/.test(detalle)) return fichaTarea({ detalle, repintar });
   return [

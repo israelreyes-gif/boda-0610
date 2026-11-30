@@ -4,7 +4,9 @@ import { leerImagen } from "./leer.js";
 import { reducir } from "./reducir.js";
 
 const LADO = 1800;
-const LADO_MINIATURA = 360;
+// [lado, calidad]: se queda con la primera miniatura que no pese demasiado.
+const MINIATURAS = [[600, 0.7], [600, 0.5], [360, 0.6]];
+const TOPE_MINIATURA = 190 * 1024;
 const PESO_IDEAL = 500 * 1024;
 const CALIDADES = [0.8, 0.7, 0.6];
 
@@ -22,6 +24,10 @@ export async function comprimir(archivo) {
 
   const lado = Math.min(ancho, alto);
   const centro = [(ancho - lado) / 2, (alto - lado) / 2, lado, lado];
-  const mini = await reducir(imagen, centro, LADO_MINIATURA, LADO_MINIATURA, 0.7);
+  let mini;
+  for (const [tamano, calidad] of MINIATURAS) {
+    mini = await reducir(imagen, centro, tamano, tamano, calidad);
+    if (mini.size <= TOPE_MINIATURA) break;
+  }
   return { foto, mini };
 }
