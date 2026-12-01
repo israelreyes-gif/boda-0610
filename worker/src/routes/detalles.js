@@ -7,6 +7,7 @@ import { leerAjustes, escribirAjustes } from "../db/ajustes.js";
 import { hayHorario } from "../db/horario-visible.js";
 import { estanAbiertas } from "../db/canciones-abiertas.js";
 import { hayRetos } from "../db/retos-abiertos.js";
+import { admitenCartas } from "../db/cartas-abiertas.js";
 
 const POR_DEFECTO = { nombre1: "", nombre2: "", fecha: "2028-10-06", hora: "", lugar: "", mapa: "" };
 
@@ -15,12 +16,13 @@ export async function detallesActuales(db) {
 }
 
 export async function verDetalles({ db }) {
-  // "horario", "canciones" y "retos" dicen qué accesos enseñar en el inicio.
+  // "horario", "canciones", "retos" y "cartas" dicen qué accesos enseñar en el inicio.
   return json({
     ...(await detallesActuales(db)),
     horario: await hayHorario(db),
     canciones: await estanAbiertas(db),
     retos: await hayRetos(db),
+    cartas: await admitenCartas(db),
   });
 }
 

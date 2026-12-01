@@ -14,8 +14,13 @@ export const DIBUJOS = {
   corazon: { nombre: "Corazón", trazos: ["M12 20C4 15 3 11 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 11 20 15 12 20z"] },
 };
 
+// Estos no se ofrecen para los momentos del día.
+const OTROS = {
+  sobre: { trazos: ["M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z", "M3.5 7l8.5 6.5L20.5 7"] },
+};
+
 export function dibujo(clave) {
-  const { trazos } = DIBUJOS[clave] || DIBUJOS.corazon;
+  const { trazos } = DIBUJOS[clave] || OTROS[clave] || DIBUJOS.corazon;
   return pieza(
     "svg",
     {

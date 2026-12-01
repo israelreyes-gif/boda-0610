@@ -6,9 +6,10 @@
 .portada h1 .union { font-size: 0.45em; color: var(--tierra); }
 .portada .fecha { margin-top: 16px; font-size: 14px; }
 .empuja { margin-top: auto; }
-/* Accesos: en una fila, a partes iguales. */
+/* Accesos: hasta tres en una fila, a partes iguales; con cuatro, de dos en dos. */
 .accesos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
 .acceso { display: flex; flex-direction: column; align-items: center; gap: 8px; border-color: var(--olivo); color: var(--tinta); text-align: center; text-decoration: none; }
 .accesos.juntos { gap: 8px; }
 .juntos .acceso { padding-right: 4px; padding-left: 4px; }
 .juntos .fuerte { font-size: 14px; }
+.accesos.pares { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }

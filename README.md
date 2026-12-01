@@ -90,6 +90,15 @@ Cómo se cumple:
 - Lo completado se cuenta por móvil. La copia que se ve en el reto se guarda en ese móvil, así que funciona aunque los invitados no puedan ver el álbum.
 - Si los novios borran una foto, el reto vuelve a quedar pendiente. Si borran un reto, sus fotos siguen en el álbum.
 
+## Mensajes sorpresa
+
+- Los invitados entran desde Inicio (**Mensaje a los novios**) cuando los novios marcan **Detalles → Mensajes → Abrir a los invitados**.
+- Un mensaje por móvil (en realidad, por navegador), de hasta 600 caracteres. Se pide confirmación porque no se puede cambiar.
+- Antes de la fecha de lectura el Worker solo dice cuántos hay: no entrega ningún texto, tampoco a los novios.
+- La fecha nunca puede ser anterior al día siguiente a la boda (la de **Detalles → Datos**), a las 00:00 de España. Se puede retrasar.
+- Desde esa fecha los novios los leen y pueden borrarlos. Al borrar uno, ese móvil puede enviar otro.
+- Para probar la lectura antes de la boda: poner en Datos una fecha pasada, mirar los mensajes, borrarlos y volver a poner la fecha buena (y revisar la fecha de lectura).
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

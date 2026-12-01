@@ -1,0 +1,32 @@
+/* Mensajes sorpresa: la carta, el sobre y lo que ven los novios. */
+.carta { position: relative; display: flex; flex-direction: column; gap: 8px; margin-bottom: 34px; padding: 20px 20px 48px; border: 1px solid var(--linea); background: #fffdf6; box-shadow: 0 3px 12px rgb(31 42 32 / 14%); }
+.carta .saludo { font: 600 26px/1.2 var(--titulo); overflow-wrap: anywhere; }
+.carta > .sello-lacre { position: absolute; bottom: -34px; left: 50%; margin-left: -34px; }
+/* La copia invisible del texto da la altura: la hoja crece sin barra propia. */
+.renglones { display: grid; }
+.renglones::after, .renglones textarea { grid-area: 1 / 1; min-width: 0; min-height: 192px; padding: 0; border: 0; font: 500 21px/32px var(--titulo); font-variant-numeric: lining-nums; white-space: pre-wrap; overflow-wrap: anywhere; }
+.renglones::after { content: attr(data-texto) " "; visibility: hidden; }
+.renglones textarea { overflow: hidden; overscroll-behavior: none; resize: none; border-radius: 0; background: repeating-linear-gradient(transparent 0 31px, var(--linea) 31px 32px); }
+.cuenta-letras { text-align: right; font-size: 12px; }
+.firma { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; font: 600 20px var(--titulo); }
+.firma span { flex: none; }
+.firma input { width: 60%; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid var(--olivo-claro); border-radius: 0; background: transparent; font: 600 20px var(--titulo); }
+.sello-lacre { display: flex; flex: none; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b9753f, var(--tierra) 55%, #7c4521); box-shadow: 0 0 0 4px #a8662f, 0 4px 8px rgb(31 42 32 / 30%); color: #fbeedd; font: 600 21px var(--titulo); font-variant-numeric: lining-nums; }
+.sello-lacre .dibujo { width: 30px; height: 30px; }
+
+.sobre { position: relative; height: 200px; margin: 30px 10px; border: 1px solid var(--olivo-claro); background: #fffdf6; box-shadow: 0 6px 18px rgb(31 42 32 / 18%); perspective: 700px; }
+.sobre i { position: absolute; inset: 0 0 40%; background: #f1ecdb; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; }
+.sobre .sello-lacre { position: absolute; top: 60%; left: 50%; margin: -34px; }
+.sobre.cerrando i { animation: cerrar-solapa 0.9s 0.3s ease-in-out both; }
+.sobre.cerrando .sello-lacre { animation: poner-sello 0.45s 1.3s ease-out both; }
+@keyframes cerrar-solapa { from { transform: rotateX(180deg); } }
+@keyframes poner-sello { from { opacity: 0; transform: scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .sobre.cerrando i, .sobre.cerrando .sello-lacre { animation: none; } }
+
+.fecha-lectura button { min-height: 44px; }
+.cerradas { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 16px; text-align: center; }
+.cerradas .cuantos { margin-top: 12px; font: 600 64px/1 var(--titulo); font-variant-numeric: lining-nums; color: var(--olivo); }
+.cartas { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 2px; list-style: none; }
+.carta.leida { margin: 0; padding: 16px 18px 8px; }
+.leida .texto { font: 500 21px/1.35 var(--titulo); font-variant-numeric: lining-nums; white-space: pre-wrap; overflow-wrap: anywhere; }
+.leida .de { text-align: right; font: 600 20px var(--titulo); overflow-wrap: anywhere; }

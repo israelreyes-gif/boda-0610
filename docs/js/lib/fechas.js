@@ -22,3 +22,8 @@ export function fechaCorta(iso) {
     Date.UTC(...partes(iso)),
   );
 }
+
+// "7 de octubre de 2028", sin el día de la semana.
+export function fechaDia(iso) {
+  return new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" }).format(Date.UTC(...partes(iso)));
+}
