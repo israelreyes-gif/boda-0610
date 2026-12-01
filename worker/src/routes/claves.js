@@ -30,7 +30,7 @@ export async function cambiarCodigo({ request, db, env }) {
 
 export async function cambiarPin({ request, db, env }) {
   const actual = leerCabecera(request, "X-Api-Key");
-  const nuevo = await leerClave(request, "pin", "El PIN", 6);
+  const nuevo = await leerClave(request, "pin", "El PIN", 8);
   if (nuevo.toLowerCase() === (await codigoActual(db, env)).toLowerCase()) throw new HttpError(IGUALES);
   await ponerPin(db, actual, nuevo);
   return json({ ok: true });

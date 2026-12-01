@@ -25,7 +25,7 @@ export function pinNovios(repintar) {
     repintar();
   };
   const entrada = (etiqueta, name) =>
-    campo(etiqueta, { name, type: "password", required: true, minlength: 6, maxlength: 40, autocomplete: "new-password" });
+    campo(etiqueta, { name, type: "password", required: true, minlength: 8, maxlength: 40, autocomplete: "new-password" });
   return [
     elemento("h2", {}, "PIN de los novios"),
     formulario("Cambiar PIN", cambiar, entrada("PIN nuevo", "pin"), entrada("Repite el PIN nuevo", "repetido")),

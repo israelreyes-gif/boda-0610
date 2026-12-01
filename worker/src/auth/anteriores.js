@@ -1,6 +1,6 @@
 // Claves que ya no valen. Un móvil que aún las use no cuenta como intento fallido.
 import { leerPrivado, escribirPrivado } from "../db/privado.js";
-import { sellar, coincide } from "./sello.js";
+import { sellarRapido, coincide } from "./sello.js";
 
 const RECORDADAS = 10;
 
@@ -9,7 +9,7 @@ async function lista(db, tipo) {
 }
 
 export async function recordar(db, tipo, clave) {
-  const nueva = [await sellar(clave), ...(await lista(db, tipo))].slice(0, RECORDADAS);
+  const nueva = [await sellarRapido(clave), ...(await lista(db, tipo))].slice(0, RECORDADAS);
   await escribirPrivado(db, `${tipo}_anteriores`, JSON.stringify(nueva));
 }
 

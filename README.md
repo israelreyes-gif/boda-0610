@@ -94,6 +94,7 @@ Cómo se cumple:
 
 - Tras los tres primeros fallos con el PIN hay una espera creciente (5 s, 15 s, 30 s… hasta 15 min) para toda la app. El código de invitados mantiene su límite (100 fallos en 15 min).
 - Un móvil de los novios que ya entró con el PIN guarda un testigo firmado (cabecera `X-Session`, la que el proxy de Netlify ya deja pasar) y no espera, pero sigue necesitando el PIN. Cambiar el PIN anula todos los testigos.
+- El PIN se guarda con PBKDF2 (20.000 vueltas, anotadas en el propio sello). No son más porque el PIN se comprueba en cada petición de los novios y el plan gratuito de Workers da pocos milisegundos de CPU. Los PIN sellados a la antigua se renuevan solos al entrar. Mínimo 8 caracteres al cambiarlo.
 - En **Gestión** los novios ven cuántos intentos fallidos hubo en el último día.
 
 ## Mensajes sorpresa
