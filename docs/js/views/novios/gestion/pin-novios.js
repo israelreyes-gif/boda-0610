@@ -6,6 +6,7 @@ import { preguntar } from "../../../ui/mensajes/advertencia.js";
 import { notificar } from "../../../ui/mensajes/nota.js";
 import { cambiarPin } from "../../../api/claves.js";
 import { guardar } from "../../../store.js";
+import { asegurarDispositivo } from "../../../lib/dispositivo.js";
 
 export function pinNovios(repintar) {
   const cambiar = async ({ pin, repetido }) => {
@@ -19,6 +20,7 @@ export function pinNovios(repintar) {
     if (!si) return;
     await cambiarPin(nuevo);
     guardar("pin", nuevo); // este móvil sigue dentro
+    await asegurarDispositivo(true);
     notificar("PIN cambiado");
     repintar();
   };

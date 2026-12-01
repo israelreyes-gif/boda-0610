@@ -90,6 +90,12 @@ Cómo se cumple:
 - Lo completado se cuenta por móvil. La copia que se ve en el reto se guarda en ese móvil, así que funciona aunque los invitados no puedan ver el álbum.
 - Si los novios borran una foto, el reto vuelve a quedar pendiente. Si borran un reto, sus fotos siguen en el álbum.
 
+## Acceso y límite de intentos
+
+- Tras los tres primeros fallos con el PIN hay una espera creciente (5 s, 15 s, 30 s… hasta 15 min) para toda la app. El código de invitados mantiene su límite (100 fallos en 15 min).
+- Un móvil de los novios que ya entró con el PIN guarda un testigo firmado (cabecera `X-Session`, la que el proxy de Netlify ya deja pasar) y no espera, pero sigue necesitando el PIN. Cambiar el PIN anula todos los testigos.
+- En **Gestión** los novios ven cuántos intentos fallidos hubo en el último día.
+
 ## Mensajes sorpresa
 
 - Los invitados entran desde Inicio (**Mensaje a los novios**) cuando los novios marcan **Detalles → Mensajes → Abrir a los invitados**.

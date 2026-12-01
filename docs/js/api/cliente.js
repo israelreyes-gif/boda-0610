@@ -16,7 +16,11 @@ const sinRespuesta = (status) => new ErrorApi("El servidor no responde", status)
 export async function llamar(ruta, { metodo = "GET", datos, formulario, credenciales } = {}) {
   const { codigo, pin } = credenciales || { codigo: leer("codigo"), pin: leer("pin") };
   const headers = {};
-  if (pin) headers["X-Api-Key"] = encodeURIComponent(pin);
+  const testigo = leer("dispositivo");
+  if (pin) {
+    headers["X-Api-Key"] = encodeURIComponent(pin);
+    if (testigo) headers["X-Session"] = testigo; // el proxy ya deja pasar esta cabecera
+  }
   else if (codigo) headers.Authorization = `Bearer ${encodeURIComponent(codigo)}`;
   if (datos) headers["Content-Type"] = "application/json";
 

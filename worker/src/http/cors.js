@@ -2,7 +2,7 @@
 const CABECERAS = {
   "Access-Control-Allow-Origin": "https://israelreyes-gif.github.io",
   "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Api-Key",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Api-Key, X-Session",
 };
 
 export function preflight() {

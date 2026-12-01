@@ -15,6 +15,8 @@ import * as canciones from "./routes/canciones.js";
 import { votar, retirar } from "./routes/votos.js";
 import * as retos from "./routes/retos.js";
 import * as cartas from "./routes/cartas.js";
+import { nuevoTestigo } from "./routes/dispositivo.js";
+import { verSeguridad } from "./routes/seguridad.js";
 import { guardarPresupuesto } from "./routes/presupuesto.js";
 import { unirRespuesta, separarRespuesta, descartarRespuesta } from "./routes/respuestas.js";
 import { listarFotos } from "./routes/fotos/listar.js";
@@ -37,6 +39,8 @@ const RUTAS = [
   ["GET", /^\/sesion$/, verSesion],
   ["GET", /^\/detalles$/, verDetalles],
   ["PUT", /^\/detalles$/, guardarDetalles, "novios"],
+  ["POST", /^\/dispositivo$/, nuevoTestigo, "novios"],
+  ["GET", /^\/seguridad$/, verSeguridad, "novios"],
   ["GET", /^\/claves$/, verClaves, "novios"],
   ["PUT", /^\/claves\/codigo$/, cambiarCodigo, "novios"],
   ["PUT", /^\/claves\/pin$/, cambiarPin, "novios"],

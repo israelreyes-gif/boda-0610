@@ -5,14 +5,15 @@ import { comprobarLimite, anotarFallo } from "./throttle.js";
 import { esAnterior } from "./anteriores.js";
 import { esCodigo } from "./codigo.js";
 import { esPin } from "./pin.js";
+import { testigoValido } from "./dispositivo.js";
 
 const MENSAJES = {
   pin: { mal: "PIN incorrecto", cambiado: "El PIN ha cambiado" },
   codigo: { mal: "Código incorrecto", cambiado: "El código ha cambiado" },
 };
 
-async function validar(db, tipo, esBuena, clave) {
-  await comprobarLimite(db, tipo);
+async function validar(db, tipo, esBuena, clave, omitirLimite = false) {
+  await comprobarLimite(db, tipo, omitirLimite);
   if (await esBuena()) return;
   if (await esAnterior(db, tipo, clave)) throw new HttpError(MENSAJES[tipo].cambiado, 401);
   await anotarFallo(db, tipo);
@@ -25,7 +26,10 @@ export async function identificar(request, env) {
   }
   const pin = leerCabecera(request, "X-Api-Key");
   if (pin) {
-    await validar(env.DB, "pin", () => esPin(env.DB, env, pin), pin);
+    // X-Session es la cabecera que el proxy de Netlify ya deja pasar.
+    const testigo = leerCabecera(request, "X-Session");
+    const confiable = testigo !== "" && (await testigoValido(env.DB, env, testigo));
+    await validar(env.DB, "pin", () => esPin(env.DB, env, pin), pin, confiable);
     return "novios";
   }
   const codigo = leerCabecera(request, "Authorization");
