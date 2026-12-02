@@ -16,9 +16,10 @@ import { vistaNovios } from "./views/novios/zona.js";
 import { vistaError } from "./views/error.js";
 import { vistaPrivacidad } from "./views/privacidad.js";
 import { vistaCerrada } from "./views/cerrada.js";
+import { vistaAyuda } from "./views/ayuda.js";
 
-const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, canciones: vistaCanciones, retos: vistaRetos, carta: vistaCarta, album: vistaAlbum, novios: vistaNovios };
-const DENTRO_DE_INICIO = ["confirmar", "horario", "canciones", "retos", "carta"];
+const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, canciones: vistaCanciones, retos: vistaRetos, carta: vistaCarta, album: vistaAlbum, ayuda: vistaAyuda, novios: vistaNovios };
+const DENTRO_DE_INICIO = ["confirmar", "horario", "canciones", "retos", "carta", "ayuda"];
 
 let turno = 0;
 let pintada; // dirección de la pantalla que se ve

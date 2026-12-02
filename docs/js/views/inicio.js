@@ -16,6 +16,12 @@ export async function vistaInicio() {
     lugar(d),
     accesos(d, pasada),
     !pasada && elemento("a", { class: "boton empuja", href: "#/confirmar" }, "Confirmar asistencia"),
-    elemento("a", { class: pasada ? "pie-enlace empuja" : "pie-enlace", href: "#/privacidad" }, "Privacidad"),
+    elemento(
+      "p",
+      { class: pasada ? "pie-enlaces empuja" : "pie-enlaces" },
+      elemento("a", { class: "pie-enlace", href: "#/ayuda" }, "Ayuda"),
+      "·",
+      elemento("a", { class: "pie-enlace", href: "#/privacidad" }, "Privacidad"),
+    ),
   ].filter(Boolean);
 }

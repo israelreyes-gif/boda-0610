@@ -17,6 +17,7 @@ import { fichaMomento } from "./horario/ficha.js";
 import { nuevoMomento } from "./horario/nuevo.js";
 import { fichaReto } from "./retos/ficha.js";
 import { nuevoReto } from "./retos/nuevo.js";
+import { ayudaNovios } from "./ayuda.js";
 import { fichaTarea } from "./ficha-tarea.js";
 import { nuevaTarea } from "./nueva-tarea.js";
 
@@ -42,9 +43,11 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
   if (actual === "detalles" && /^reto-\d+$/.test(detalle)) return fichaReto({ detalle });
   if (actual === "tareas" && detalle === "nueva") return nuevaTarea();
   if (actual === "tareas" && /^\d+$/.test(detalle)) return fichaTarea({ detalle, repintar });
+  if (apartado === "ayuda") return ayudaNovios({ detalle });
   return [
     elemento("h1", {}, "Nuestra boda"),
     pestanas(actual),
     ...(await APARTADOS[actual]({ detalle, repintar })),
+    elemento("p", { class: "pie-enlaces" }, elemento("a", { class: "pie-enlace", href: "#/novios/ayuda" }, "Ayuda")),
   ];
 }

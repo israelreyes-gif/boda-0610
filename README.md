@@ -117,6 +117,13 @@ Cómo se cumple:
 - **Inicio tras la boda.** Pasado el día de la boda el inicio esconde "Confirmar asistencia", el horario, las canciones y los retos; quedan el álbum y el mensaje sorpresa.
 - Cambiar el código de invitados sigue siendo cosa de los novios (Gestión).
 
+## Ayuda
+
+- **Dos guías.** Invitados (`#/ayuda`, enlace «Ayuda · Privacidad» al pie del inicio) y novios (`#/novios/ayuda`, enlace «Ayuda» al pie de su zona). Cada tema son pasos numerados con pantallazos.
+- **Qué se enseña a cada invitado.** Solo lo que sirve ahora: pasada la boda quedan el álbum y el mensaje sorpresa, y lo que los novios no han abierto (canciones, retos, mensajes) no sale. Con la app cerrada no hay ayuda de invitados (se ve la despedida); la de los novios siempre está.
+- **Textos y temas** en `docs/js/views/ayuda/temas-invitados.js` y `temas-novios.js`. Cada paso es `[texto, imagen, descripción]`; `**así**` pone negrita.
+- **Pantallazos** en `docs/img/ayuda/`. Están sacados con la app local y datos inventados (nunca los reales, el repositorio es público). Las marcas se dibujan sobre la posición real de cada elemento y sus números son los de los pasos. Si cambia una pantalla, hay que volver a sacarlos.
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

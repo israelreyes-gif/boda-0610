@@ -1,0 +1,12 @@
+/* Ayuda: índice de temas y pasos con pantallazos. */
+.ayuda-indice { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ayuda-fila { display: flex; align-items: center; gap: 12px; color: var(--tinta); text-decoration: none; }
+.ayuda-flecha { margin-left: auto; color: var(--suave); font-size: 22px; }
+.pasos { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.paso { display: flex; gap: 10px; counter-increment: paso; }
+.paso::before { content: counter(paso); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--olivo); color: #fff; font: 600 13px/24px var(--texto); text-align: center; }
+.paso > div { flex: 1; min-width: 0; padding-top: 2px; }
+.paso p { margin: 0; }
+.captura { display: block; width: 100%; max-width: 320px; height: auto; margin: 10px 0 2px; border: 1px solid var(--linea); border-radius: 12px; }
+/* Enlaces pequeños del pie del inicio: Ayuda · Privacidad. */
+.pie-enlaces { display: flex; align-items: center; justify-content: center; color: var(--suave); }
