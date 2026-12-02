@@ -18,6 +18,7 @@ export async function estadoCierre(db) {
     minima: sumarDias(boda, 1),
     cerrada: hoy() >= fecha,
     pasada: hoy() > boda,
+    copia: (await leerPrivado(db, "copia_hecha")) !== "", // ya se descargó la copia
     borrado: (await leerPrivado(db, "datos_borrados")) !== "",
   };
 }

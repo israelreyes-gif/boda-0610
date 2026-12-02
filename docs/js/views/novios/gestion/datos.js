@@ -8,11 +8,12 @@ import { descargar } from "../../../lib/descargar.js";
 import { accion } from "../accion.js";
 
 export async function datosInvitados(repintar) {
-  const { pasada, borrado } = await verCierre();
+  const { pasada, copia, borrado } = await verCierre();
   const bajar = async () => {
     try {
       descargar("datos-boda.json", await copiaDeDatos());
       notificar("Copia descargada");
+      repintar(); // ahora ya se puede borrar
     } catch (e) {
       mostrarError(e.message);
     }
@@ -27,17 +28,19 @@ export async function datosInvitados(repintar) {
   };
   const estado = borrado
     ? "Los datos de los invitados ya están borrados."
-    : pasada
-      ? "La boda ya pasó: podéis descargar la copia y borrar los datos."
-      : "El borrado solo se puede hacer después de la boda.";
+    : !pasada
+      ? "La copia y el borrado se activan después de la boda."
+      : copia
+        ? "Copia descargada. Ya podéis borrar los datos cuando queráis."
+        : "Primero descargad la copia. Después se activa el borrado.";
   return [
     elemento("h2", {}, "Después de la boda"),
     elemento(
       "div",
       { class: "tarjeta" },
       elemento("p", { class: "suave" }, estado),
-      elemento("button", { type: "button", class: "secundario", onClick: bajar }, "Descargar copia"),
-      !borrado && elemento("button", { type: "button", class: "texto-rojo", disabled: !pasada, onClick: borrar }, "Borrar datos de invitados"),
+      !borrado && elemento("button", { type: "button", class: "secundario", disabled: !pasada, onClick: bajar }, copia ? "Descargar otra vez" : "Descargar copia"),
+      !borrado && elemento("button", { type: "button", class: "texto-rojo", disabled: !pasada || !copia, onClick: borrar }, "Borrar datos de invitados"),
     ),
   ];
 }
