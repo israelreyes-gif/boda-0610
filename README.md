@@ -113,6 +113,7 @@ Cómo se cumple:
 - **Copia.** Solo cuando la app ya está cerrada a los invitados. **Gestión → Después de la boda → Descargar copia** baja un `datos-boda.json` con invitados, respuestas, mesas, canciones, retos, horario y tareas. Sin identificadores de móvil. Los mensajes sorpresa solo salen si ya se pueden leer.
 - **Borrado.** Solo con la app cerrada, después de descargar la copia y con confirmación. Borra invitados, respuestas, canciones, votos y mensajes sorpresa, y quita el identificador de móvil de las fotos. Se quedan detalles, tareas, horario, retos, mesas y las fotos del álbum (que están en el Drive de los novios).
 - **Privacidad.** `#/privacidad` se abre sin código (enlace al pie del acceso y del inicio). El texto está en `docs/js/views/privacidad/texto.js`: conviene revisarlo antes de la boda.
+- **Inicio tras la boda.** Pasado el día de la boda el inicio esconde "Confirmar asistencia", el horario, las canciones y los retos; quedan el álbum y el mensaje sorpresa.
 - Cambiar el código de invitados sigue siendo cosa de los novios (Gestión).
 
 ## Álbum de fotos
