@@ -9,6 +9,7 @@ import { estanAbiertas } from "../db/canciones-abiertas.js";
 import { hayRetos } from "../db/retos-abiertos.js";
 import { admitenCartas } from "../db/cartas-abiertas.js";
 import { estadoCierre } from "../cierre/estado.js";
+import { reiniciarSiNoHaPasado } from "../cierre/reiniciar.js";
 
 const POR_DEFECTO = { nombre1: "", nombre2: "", fecha: "2028-10-06", hora: "", lugar: "", mapa: "" };
 
@@ -38,5 +39,6 @@ export async function guardarDetalles({ request, db }) {
     throw new HttpError("El enlace del mapa debe empezar por https://");
   }
   await escribirAjustes(db, nuevos);
+  await reiniciarSiNoHaPasado(db, nuevos.fecha);
   return json(nuevos);
 }

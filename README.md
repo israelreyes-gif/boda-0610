@@ -112,6 +112,7 @@ Cómo se cumple:
 - **Aviso.** Pasada la boda, al abrir la zona de novios sale el mensaje "Lo mejor ya es vuestro" (una vez por apertura), que lleva a Gestión. Deja de salir cuando se han borrado los datos. No hay notificaciones push.
 - **Copia.** Solo cuando la app ya está cerrada a los invitados. **Gestión → Después de la boda → Descargar copia** baja un `datos-boda.json` con invitados, respuestas, mesas, canciones, retos, horario y tareas. Sin identificadores de móvil. Los mensajes sorpresa solo salen si ya se pueden leer.
 - **Borrado.** Solo con la app cerrada, después de descargar la copia y con confirmación. Borra invitados, respuestas, canciones, votos y mensajes sorpresa, y quita el identificador de móvil de las fotos. Se quedan detalles, tareas, horario, retos, mesas y las fotos del álbum (que están en el Drive de los novios).
+- Si la fecha de la boda se pone en un día que aún no ha pasado, la copia y el borrado vuelven a empezar de cero.
 - **Privacidad.** `#/privacidad` se abre sin código (enlace al pie del acceso y del inicio). El texto está en `docs/js/views/privacidad/texto.js`: conviene revisarlo antes de la boda.
 - **Inicio tras la boda.** Pasado el día de la boda el inicio esconde "Confirmar asistencia", el horario, las canciones y los retos; quedan el álbum y el mensaje sorpresa.
 - Cambiar el código de invitados sigue siendo cosa de los novios (Gestión).
