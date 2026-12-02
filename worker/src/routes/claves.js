@@ -5,6 +5,8 @@ import { HttpError } from "../http/errors.js";
 import { leerCabecera } from "../auth/cabecera.js";
 import { codigoActual, ponerCodigo } from "../auth/codigo.js";
 import { esPin, ponerPin } from "../auth/pin.js";
+import { escribirPrivado } from "../db/privado.js";
+import { hoy } from "../cartas/fecha.js";
 
 const IGUALES = "El código y el PIN no pueden ser iguales";
 
@@ -25,6 +27,7 @@ export async function cambiarCodigo({ request, db, env }) {
   const nuevo = await leerClave(request, "codigo", "El código", 4);
   if ((await esPin(db, env, nuevo)) || (await esPin(db, env, nuevo.toLowerCase()))) throw new HttpError(IGUALES);
   await ponerCodigo(db, env, nuevo);
+  await escribirPrivado(db, "codigo_cambiado", hoy()); // el aviso de después de la boda deja de insistir
   return json({ ok: true });
 }
 

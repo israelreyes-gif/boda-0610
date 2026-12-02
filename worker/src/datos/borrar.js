@@ -1,6 +1,6 @@
 // Borra lo que tiene que ver con los invitados. Se queda lo de los novios
 // (detalles, tareas, presupuesto, horario, retos, mesas) y las fotos del álbum.
-import { escribirPrivado } from "../db/privado.js";
+import { escribirPrivado, borrarPrivado } from "../db/privado.js";
 import { hoy } from "../cartas/fecha.js";
 
 export async function borrarDatosInvitados(db) {
@@ -14,4 +14,5 @@ export async function borrarDatosInvitados(db) {
     db.prepare("UPDATE fotos SET movil = ''"),
   ]);
   await escribirPrivado(db, "datos_borrados", hoy());
+  await borrarPrivado(db, "codigo_cambiado"); // ahora toca cambiarlo, aunque ya se hubiera hecho antes
 }

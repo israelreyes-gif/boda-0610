@@ -20,6 +20,7 @@ export async function estadoCierre(db) {
     pasada: hoy() > boda,
     copia: (await leerPrivado(db, "copia_hecha")) !== "", // ya se descargó la copia
     borrado: (await leerPrivado(db, "datos_borrados")) !== "",
+    codigoCambiado: (await leerPrivado(db, "codigo_cambiado")) !== "", // desde que se borraron los datos
   };
 }
 
