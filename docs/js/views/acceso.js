@@ -8,7 +8,12 @@ import { cabecera } from "./acceso/cabecera.js";
 
 export function vistaAcceso(entrar) {
   const alEnviar = async ({ codigo }) => {
-    await probarCodigo(codigo.trim());
+    try {
+      await probarCodigo(codigo.trim());
+    } catch (e) {
+      // 410: el código es bueno pero la app está cerrada; se enseña la despedida, no un error.
+      if (e.status !== 410) throw e;
+    }
     guardar("codigo", codigo.trim());
     entrar();
   };
