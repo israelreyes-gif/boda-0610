@@ -3,8 +3,16 @@ import { elemento } from "../ui/dom.js";
 
 export function vistaCerrada() {
   return [
-    elemento("h1", { class: "centro" }, "Gracias por ser parte de este día"),
-    elemento("p", { class: "suave centro" }, "Gracias por vuestras fotos, canciones y palabras. Todo lo que habéis dejado aquí lo guardan ahora los novios."),
-    elemento("a", { class: "boton secundario", href: "#/privacidad" }, "Privacidad"),
+    elemento(
+      "div",
+      { class: "despedida" },
+      elemento("h1", { class: "centro" }, "Gracias por ser parte de este día"),
+      elemento(
+        "p",
+        { class: "suave centro" },
+        "Gracias por vuestras fotos, canciones y palabras. Todo lo que habéis dejado aquí lo guardan ahora los novios.",
+      ),
+    ),
+    elemento("a", { class: "pie-enlace", href: "#/privacidad" }, "Privacidad"),
   ];
 }
