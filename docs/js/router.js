@@ -56,7 +56,7 @@ export async function pintar() {
   } catch (e) {
     // 410: el código es bueno, pero la app ya se ha cerrado a los invitados.
     if (e.status === 410) ocultarMenu();
-    contenido = e.status === 410 ? vistaCerrada(e.message) : vistaError(e, pintar);
+    contenido = e.status === 410 ? vistaCerrada() : vistaError(e, pintar);
     fallo = true;
   }
   // Si mientras tanto se ha cambiado de pantalla, no se pisa la nueva.
