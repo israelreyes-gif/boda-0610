@@ -3,3 +3,5 @@
 .pie-enlace { align-self: center; padding: 10px; color: var(--suave); font-size: 13px; text-decoration: underline; }
 /* Despedida: el texto en medio de la pantalla y el enlace abajo, como en el inicio. */
 .despedida { margin: auto 0; display: flex; flex-direction: column; gap: 14px; }
+.despedida h1 { text-wrap: balance; }
+.escena { width: 100%; height: auto; margin-bottom: 8px; }

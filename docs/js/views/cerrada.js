@@ -6,6 +6,7 @@ export function vistaCerrada() {
     elemento(
       "div",
       { class: "despedida" },
+      elemento("img", { class: "escena", src: "img/novios-quietos.svg", alt: "" }),
       elemento("h1", { class: "centro" }, "Gracias por ser parte de este día"),
       elemento(
         "p",
