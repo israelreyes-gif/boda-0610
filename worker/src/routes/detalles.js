@@ -8,6 +8,7 @@ import { hayHorario } from "../db/horario-visible.js";
 import { estanAbiertas } from "../db/canciones-abiertas.js";
 import { hayRetos } from "../db/retos-abiertos.js";
 import { admitenCartas } from "../db/cartas-abiertas.js";
+import { estadoCierre } from "../cierre/estado.js";
 
 const POR_DEFECTO = { nombre1: "", nombre2: "", fecha: "2028-10-06", hora: "", lugar: "", mapa: "" };
 
@@ -23,6 +24,7 @@ export async function verDetalles({ db }) {
     canciones: await estanAbiertas(db),
     retos: await hayRetos(db),
     cartas: await admitenCartas(db),
+    cierre: (await estadoCierre(db)).fecha, // la página de privacidad lo cuenta
   });
 }
 

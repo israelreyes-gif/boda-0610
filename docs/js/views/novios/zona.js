@@ -3,6 +3,7 @@ import { elemento } from "../../ui/dom.js";
 import { leer } from "../../store.js";
 import { asegurarDispositivo } from "../../lib/dispositivo.js";
 import { entradaPin } from "./pin.js";
+import { avisarFinDeBoda } from "./aviso-fin.js";
 import { pestanas } from "./pestanas.js";
 import { apartadoInvitados } from "./invitados.js";
 import { apartadoTareas } from "./tareas.js";
@@ -31,6 +32,7 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
   if (!leer("pin")) return entradaPin(repintar);
   asegurarDispositivo(); // los móviles que ya estaban dentro lo piden aquí
   const actual = APARTADOS[apartado] ? apartado : "invitados";
+  avisarFinDeBoda(actual);
   if (actual === "invitados" && /^\d+$/.test(detalle)) return fichaInvitado({ detalle, repintar });
   if (actual === "invitados" && detalle === "mesa-nueva") return nuevaMesa();
   if (actual === "invitados" && /^mesa-\d+$/.test(detalle)) return fichaMesa({ detalle, repintar });

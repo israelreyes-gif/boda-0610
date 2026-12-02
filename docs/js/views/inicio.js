@@ -15,5 +15,6 @@ export async function vistaInicio() {
     lugar(d),
     accesos(d),
     elemento("a", { class: "boton empuja", href: "#/confirmar" }, "Confirmar asistencia"),
+    elemento("a", { class: "pie-enlace", href: "#/privacidad" }, "Privacidad"),
   ].filter(Boolean);
 }

@@ -106,6 +106,15 @@ Cómo se cumple:
 - Desde esa fecha los novios los leen y pueden borrarlos. Al borrar uno, ese móvil puede enviar otro.
 - Para probar la lectura antes de la boda: poner en Datos una fecha pasada, mirar los mensajes, borrarlos y volver a poner la fecha buena (y revisar la fecha de lectura).
 
+## Cierre y datos después de la boda
+
+- **Cierre automático.** A partir de la fecha de cierre el Worker rechaza el código de invitados con un 410 ("La app ya está cerrada") y la app enseña una despedida. Por defecto son 30 días después de la boda; en **Gestión → Cierre de la app** se cambia (nunca antes del día siguiente a la boda). Los novios siguen entrando con el PIN. Para reabrir basta poner una fecha futura.
+- **Aviso.** Pasada la boda, al abrir la zona de novios sale un mensaje (una vez por apertura) que lleva a Gestión. Deja de salir cuando se han borrado los datos. No hay notificaciones push.
+- **Copia.** **Gestión → Después de la boda → Descargar copia** baja un `datos-boda.json` con invitados, respuestas, mesas, canciones, retos, horario y tareas. Sin identificadores de móvil. Los mensajes sorpresa solo salen si ya se pueden leer.
+- **Borrado.** Solo después de la boda y con confirmación. Borra invitados, respuestas, canciones, votos y mensajes sorpresa, y quita el identificador de móvil de las fotos. Se quedan detalles, tareas, horario, retos, mesas y las fotos del álbum (que están en el Drive de los novios).
+- **Privacidad.** `#/privacidad` se abre sin código (enlace al pie del acceso y del inicio). El texto está en `docs/js/views/privacidad/texto.js`: conviene revisarlo antes de la boda.
+- Cambiar el código de invitados sigue siendo cosa de los novios (Gestión).
+
 ## Álbum de fotos
 
 - **Solo fotos**, sin vídeos. El móvil las comprime antes de subirlas (lado mayor 1800 px, unos 500 KB como mucho) y crea la miniatura. Al redibujarlas se quitan los datos ocultos, como el lugar.

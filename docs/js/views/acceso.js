@@ -20,5 +20,6 @@ export function vistaAcceso(entrar) {
       alEnviar,
       campo("Código", { name: "codigo", required: true, autocomplete: "off", autocapitalize: "none", spellcheck: "false" }),
     ),
+    elemento("a", { class: "pie-enlace", href: "#/privacidad" }, "Privacidad"),
   ];
 }

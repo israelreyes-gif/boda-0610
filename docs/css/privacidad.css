@@ -1,0 +1,3 @@
+/* Página de privacidad y enlace pequeño al pie. */
+.privacidad { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.pie-enlace { align-self: center; padding: 10px; color: var(--suave); font-size: 13px; text-decoration: underline; }

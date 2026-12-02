@@ -14,6 +14,8 @@ import { vistaRetos } from "./views/retos.js";
 import { vistaCarta } from "./views/carta.js";
 import { vistaNovios } from "./views/novios/zona.js";
 import { vistaError } from "./views/error.js";
+import { vistaPrivacidad } from "./views/privacidad.js";
+import { vistaCerrada } from "./views/cerrada.js";
 
 const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, canciones: vistaCanciones, retos: vistaRetos, carta: vistaCarta, album: vistaAlbum, novios: vistaNovios };
 const DENTRO_DE_INICIO = ["confirmar", "horario", "canciones", "retos", "carta"];
@@ -27,6 +29,13 @@ export async function pintar() {
   const destino = document.getElementById("vista");
   const conAcceso = leer("codigo") || leer("pin");
 
+  if (seccion === "privacidad") {
+    pintada = undefined;
+    ocultarMenu();
+    const pagina = await vistaPrivacidad();
+    if (miTurno === turno) destino.replaceChildren(...pagina);
+    return;
+  }
   if (!conAcceso) {
     pintada = undefined;
     ocultarMenu();
@@ -45,7 +54,9 @@ export async function pintar() {
   try {
     contenido = await VISTAS[nombre]({ apartado, detalle, repintar: pintar });
   } catch (e) {
-    contenido = vistaError(e, pintar);
+    // 410: el código es bueno, pero la app ya se ha cerrado a los invitados.
+    if (e.status === 410) ocultarMenu();
+    contenido = e.status === 410 ? vistaCerrada(e.message) : vistaError(e, pintar);
     fallo = true;
   }
   // Si mientras tanto se ha cambiado de pantalla, no se pisa la nueva.

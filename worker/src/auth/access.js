@@ -6,6 +6,7 @@ import { esAnterior } from "./anteriores.js";
 import { esCodigo } from "./codigo.js";
 import { esPin } from "./pin.js";
 import { testigoValido } from "./dispositivo.js";
+import { comprobarAbierta } from "../cierre/comprobar.js";
 
 const MENSAJES = {
   pin: { mal: "PIN incorrecto", cambiado: "El PIN ha cambiado" },
@@ -35,5 +36,6 @@ export async function identificar(request, env) {
   const codigo = leerCabecera(request, "Authorization");
   if (!codigo) throw new HttpError("Falta el código de acceso", 401);
   await validar(env.DB, "codigo", () => esCodigo(env.DB, env, codigo), codigo.toLowerCase());
+  await comprobarAbierta(env.DB); // con el código bueno, pero ya cerrada
   return "invitado";
 }
