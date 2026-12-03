@@ -28,8 +28,6 @@
 #carga-texto.visible { opacity: 1; }
 #carga .portada { padding: 0; }
 #carga .portada h1 { font-size: var(--nombre); }
-#carga .portada h1 span { display: block; }
-#carga .portada h1 .union { margin: 0; font-size: 0.45em; }
 #carga img { width: 100%; max-width: 440px; height: auto; max-height: 38vh; }
 #carga.fuera { opacity: 0; pointer-events: none; }
 /* En vertical sube un poco: en iPhone la app empieza bajo la barra de la hora y quedaba baja. */

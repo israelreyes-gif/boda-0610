@@ -1,11 +1,12 @@
 /* Portada. */
-/* El inicio cabe en una pantalla: lo que sobra de altura agranda los nombres y se reparte entre los bloques. */
+/* El inicio cabe en una pantalla: lo que sobra de altura agranda los nombres (en tres líneas) y se reparte entre los bloques. */
 :root { --sobra: max(0px, calc(100dvh - 850px)); }
-.portada { text-align: center; padding: clamp(0px, 1dvh, 20px) 0 4px; }
+.portada { text-align: center; padding: 0 0 4px; }
 .portada .antetitulo { font-size: 13px; color: var(--suave); letter-spacing: 0.04em; }
-.portada h1 { font-size: max(40px, calc(6dvh + var(--sobra) * 0.22)); margin-top: 6px; text-wrap: balance; }
-.portada h1 .union { margin: 0 0.25em; color: var(--tierra); }
-.portada .fecha { margin-top: clamp(4px, 1dvh, 12px); font-size: 14px; }
+.portada h1 { font-size: max(40px, calc(5.4dvh + var(--sobra) * 0.25)); margin-top: 4px; }
+.portada h1 span { display: block; }
+.portada h1 .union { font-size: 0.45em; color: var(--tierra); }
+.portada .fecha { margin-top: 6px; font-size: 14px; }
 .cuenta, .lugar, .confirmar-inicio, .confirmada, .accesos { margin-top: auto; }
 .confirmada .pie-enlace { padding: 6px 2px; }
 .empuja { margin-top: auto; }
