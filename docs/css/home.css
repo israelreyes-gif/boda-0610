@@ -1,10 +1,13 @@
 /* Portada. */
-.portada { text-align: center; padding: 20px 0 4px; }
+/* El inicio cabe en una pantalla: lo que sobra de altura agranda los nombres y se reparte entre los bloques. */
+:root { --sobra: max(0px, calc(100dvh - 850px)); }
+.portada { text-align: center; padding: clamp(0px, 1dvh, 20px) 0 4px; }
 .portada .antetitulo { font-size: 13px; color: var(--suave); letter-spacing: 0.04em; }
-.portada h1 { font-size: clamp(56px, 20vw, 80px); margin-top: 10px; }
-.portada h1 span { display: block; }
-.portada h1 .union { font-size: 0.45em; color: var(--tierra); }
-.portada .fecha { margin-top: 16px; font-size: 14px; }
+.portada h1 { font-size: max(40px, calc(6dvh + var(--sobra) * 0.22)); margin-top: 6px; text-wrap: balance; }
+.portada h1 .union { margin: 0 0.25em; color: var(--tierra); }
+.portada .fecha { margin-top: clamp(4px, 1dvh, 12px); font-size: 14px; }
+.cuenta, .lugar, .confirmar-inicio, .confirmada, .accesos { margin-top: auto; }
+.confirmada .pie-enlace { padding: 6px 2px; }
 .empuja { margin-top: auto; }
 /* Accesos: hasta tres en una fila, a partes iguales; con cuatro, de dos en dos. */
 .accesos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
@@ -13,3 +16,7 @@
 .juntos .acceso { padding-right: 4px; padding-left: 4px; }
 .juntos .fuerte { font-size: 14px; }
 .accesos.pares { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pares .acceso { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 8px 12px; text-align: left; }
+.pares .momento-dibujo { width: 36px; height: 36px; }
+.pares .momento-dibujo .dibujo { width: 20px; height: 20px; }
+.pares .fuerte { font-size: 14px; }

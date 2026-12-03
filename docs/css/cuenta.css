@@ -1,19 +1,20 @@
 /* Cuenta atrás. */
-.cuenta { text-align: center; padding: 14px; border-block: 1px solid var(--linea); }
+/* Alturas según la pantalla (dvh), para que el inicio quepa sin desplazarse. */
+.cuenta { text-align: center; padding: clamp(6px, 1.4dvh, 14px); border-block: 1px solid var(--linea); }
 .cuenta strong {
   display: block;
-  font: 600 36px/1 var(--titulo);
+  font: 600 clamp(26px, 3.6dvh, 36px)/1 var(--titulo);
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--olivo);
 }
-.cuenta .dias strong { font-size: 76px; }
+.cuenta .dias strong { font-size: max(40px, calc(5.6dvh + var(--sobra) * 0.14)); }
 .cuenta .dias span { font-size: 15px; }
 .reloj {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: clamp(6px, 1.2dvh, 14px);
+  padding-top: clamp(6px, 1.1dvh, 12px);
   border-top: 1px solid var(--linea);
 }
 .reloj span { font-size: 13px; }

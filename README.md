@@ -115,6 +115,7 @@ Cómo se cumple:
 - Si la fecha de la boda se pone en un día que aún no ha pasado, la copia y el borrado vuelven a empezar de cero.
 - **Privacidad.** `#/privacidad` se abre sin código (enlace al pie del acceso y del inicio). El texto está en `docs/js/views/privacidad/texto.js`: conviene revisarlo antes de la boda.
 - **Inicio tras la boda.** Pasado el día de la boda el inicio esconde "Confirmar asistencia", el horario, las canciones y los retos; quedan el álbum y el mensaje sorpresa.
+- **Inicio sin desplazarse.** El inicio cabe en una pantalla (probado desde 390×844): los nombres crecen con la altura (`--sobra` en `home.css`), el sobrante se reparte entre bloques, "Confirmar asistencia" va encima de los accesos y, con cuatro, estos van en horizontal. En móviles muy pequeños se desplaza. Al enviar una respuesta se guarda `boda.confirmado` en ese móvil y el botón pasa a "Ya has respondido · Volver a responder".
 - Cambiar el código de invitados sigue siendo cosa de los novios (Gestión).
 
 ## Ayuda

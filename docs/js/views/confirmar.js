@@ -5,6 +5,7 @@ import { formulario } from "../ui/formulario.js";
 import { enviarConfirmacion } from "../api/confirmacion.js";
 import { selectorAsistencia } from "./confirmar/selector.js";
 import { gracias } from "./confirmar/gracias.js";
+import { guardar } from "../store.js";
 import { advertir } from "../ui/mensajes/advertencia.js";
 
 export function vistaConfirmar({ repintar }) {
@@ -16,6 +17,7 @@ export function vistaConfirmar({ repintar }) {
       return;
     }
     await enviarConfirmacion({ nombre, asiste, menu, mensaje });
+    guardar("confirmado", "1"); // el inicio ya no pide confirmar en este móvil
     document.getElementById("vista").replaceChildren(...gracias(asiste, repintar));
   };
   return [
