@@ -11,16 +11,17 @@ body {
   line-height: 1.45;
 }
 main {
+  --arriba: calc(24px + env(safe-area-inset-top));
   position: absolute;
   inset: 0;
-  padding: calc(24px + env(safe-area-inset-top)) max(20px, calc((100% - 480px) / 2)) calc(136px + env(safe-area-inset-bottom));
+  padding: var(--arriba) max(20px, calc((100% - 480px) / 2)) calc(136px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 main > * { flex-shrink: 0; }
 /* Cabecera fija: el título (y en novios las pestañas y subpestañas) no salen por arriba al desplazarse. */
-.cabecera { position: sticky; top: calc(-24px - env(safe-area-inset-top)); z-index: 1; display: flex; flex-direction: column; gap: 8px; margin-top: calc(-24px - env(safe-area-inset-top)); padding: calc(24px + env(safe-area-inset-top)) 0 8px; background: var(--fondo); box-shadow: 0 0 0 100vmax var(--fondo); clip-path: inset(0 -100vmax); }
+.cabecera { position: sticky; top: calc(-1 * var(--arriba)); z-index: 1; display: flex; flex-direction: column; gap: 8px; margin-top: calc(-1 * var(--arriba)); padding: var(--arriba) 0 8px; background: var(--fondo); box-shadow: 0 0 0 100vmax var(--fondo); clip-path: inset(0 -100vmax); }
 .cabecera h1 { font-size: 32px; }
 
 h1, h2 { margin: 0; font-family: var(--titulo); font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }

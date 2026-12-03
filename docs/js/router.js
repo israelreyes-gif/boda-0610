@@ -50,7 +50,9 @@ export async function pintar() {
     return;
   }
   const nombre = VISTAS[seccion] ? seccion : "inicio";
-  pintarMenu(DENTRO_DE_INICIO.includes(nombre) ? "inicio" : nombre);
+  // En novios, con PIN, el menú ancho enseña las pestañas como submenú ("" si la pantalla no es una de ellas).
+  const sub = nombre === "novios" && leer("pin") ? (apartado === "ayuda" ? "" : apartado || "invitados") : null;
+  pintarMenu(DENTRO_DE_INICIO.includes(nombre) ? "inicio" : nombre, sub);
   // Al repintar la misma pantalla se deja lo que hay, para no saltar arriba.
   if (pintada !== location.hash) {
     pintada = undefined;

@@ -1,7 +1,7 @@
 // Pestañas de la zona de novios.
 import { elemento } from "../../ui/dom.js";
 
-const PESTANAS = [
+export const PESTANAS = [
   ["invitados", "Invitados"],
   ["tareas", "Tareas"],
   ["fotos", "Fotos"],

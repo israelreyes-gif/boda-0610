@@ -161,3 +161,7 @@ Se crean en el dashboard de Cloudflare, como tipo **Secret**. Nunca se guardan e
 La app llama a la API a través del proxy de Netlify (`/boda-0610`).
 
 Sin código solo se pueden ver los nombres y la fecha (`GET /portada`), para la pantalla de entrada. La otra ruta abierta es la vuelta de Google (`GET /drive/vuelta`), que exige la clave de un solo uso creada desde la zona de novios. Todo lo demás pide código o PIN.
+
+## Pantallas anchas
+
+A partir de 740 px de ancho y 560 de alto (ordenador, iPad en vertical y horizontal) el menú pasa a un **lateral izquierdo** (`css/ancho.css`). Las pestañas de la zona de novios (Invitados, Tareas, Fotos, Detalles, Gestión) salen como submenú de "Novios" (`ui/menu-novios.js`) y en la cabecera solo quedan el título y las subpestañas. "Ayuda · Privacidad" queda al final del lateral. El inicio va en dos columnas (una sola por debajo de 1020 px, iPad en vertical). Un móvil en horizontal es demasiado bajo y conserva el diseño de móvil. En móvil nada cambia: las pestañas siguen arriba y el menú abajo. Todo es CSS y un submenú oculto en móvil; no hay dos apps.

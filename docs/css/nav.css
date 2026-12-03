@@ -27,3 +27,4 @@
 #menu .items a[aria-current] { color: var(--olivo); font-weight: 600; }
 #menu .pie-enlaces { gap: 2px; }
 #menu .pie-enlace { padding: 6px 10px; }
+#menu .menu-titulo, #menu .sub-menu { display: none; }

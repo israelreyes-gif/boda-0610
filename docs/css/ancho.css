@@ -1,0 +1,52 @@
+/* Pantallas anchas (ordenador, iPad): menú lateral con las pestañas de novios como submenú.
+   Con poca altura (móvil en horizontal) se queda el diseño de móvil. En móvil no cambia nada. */
+@media (min-width: 740px) and (min-height: 560px) {
+  #menu {
+    inset: 0 auto 0 0;
+    width: 240px;
+    padding: 28px 16px calc(20px + env(safe-area-inset-bottom));
+    border-top: 0;
+    border-right: 1px solid var(--linea);
+    overflow-y: auto;
+  }
+  #menu .menu-titulo { display: block; order: 0; padding: 0 14px 18px; font: 600 30px/1.05 var(--titulo); color: var(--tinta); }
+  #menu .items { order: 1; flex-direction: column; justify-content: flex-start; gap: 4px; }
+  #menu .pie-enlaces { order: 2; margin-top: auto; justify-content: flex-start; padding: 14px 8px 0; }
+  #menu .items a {
+    flex: none;
+    max-width: none;
+    min-height: 46px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  #menu .items a[aria-current] { background: var(--olivo-claro); color: var(--tinta); }
+  #menu .items a.con-sub { background: none; color: var(--olivo); font-weight: 600; }
+  #menu .sub-menu { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px 26px; padding-left: 12px; border-left: 1px solid var(--linea); }
+  #menu .sub-menu a { display: flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 6px; color: var(--suave); font-size: 14px; font-weight: 500; text-decoration: none; }
+  #menu .sub-menu a[aria-current] { background: var(--olivo-claro); color: var(--tinta); font-weight: 600; }
+
+  main { --arriba: 32px; left: 240px; padding: var(--arriba) 56px 40px; }
+  main > * { width: 100%; max-width: 860px; margin-inline: auto !important; }
+  .cabecera .pestanas { display: none; }
+
+  /* Inicio: nombres a la izquierda, lugar, confirmar y accesos a la derecha, y la cuenta atrás debajo. */
+  main:has(.portada) { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "por lug" "por conf" "por acc" "cue cue"; align-content: center; gap: 16px 48px; max-width: 1040px; margin-inline: auto; width: auto; }
+  main:has(.portada) > * { margin: 0 !important; max-width: none; }
+  main:has(.portada) > .cuenta { margin-top: 16px !important; }
+  .portada { grid-area: por; }
+  .portada h1 { font-size: clamp(56px, 10dvh, 84px); }
+  .cuenta { grid-area: cue; }
+  .lugar { grid-area: lug; align-self: center; }
+  .confirmar-inicio, .confirmada { grid-area: conf; align-self: center; }
+  .accesos { grid-area: acc; align-self: center; }
+}
+
+/* iPad en vertical: el inicio va en una sola columna, porque en dos no caben los botones. */
+@media (min-width: 740px) and (max-width: 1019px) and (min-height: 560px) {
+  main:has(.portada) { grid-template-columns: minmax(0, 560px); grid-template-areas: "por" "cue" "lug" "conf" "acc"; justify-content: center; }
+  main:has(.portada) > .cuenta { margin-top: 0 !important; }
+}
