@@ -17,6 +17,7 @@ import { vistaError } from "./views/error.js";
 import { vistaPrivacidad } from "./views/privacidad.js";
 import { vistaCerrada } from "./views/cerrada.js";
 import { vistaAyuda } from "./views/ayuda.js";
+import { pieDePantalla } from "./ui/pie-de-pantalla.js";
 
 const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, canciones: vistaCanciones, retos: vistaRetos, carta: vistaCarta, album: vistaAlbum, ayuda: vistaAyuda, novios: vistaNovios };
 const DENTRO_DE_INICIO = ["confirmar", "horario", "canciones", "retos", "carta", "ayuda"];
@@ -62,7 +63,8 @@ export async function pintar() {
   }
   // Si mientras tanto se ha cambiado de pantalla, no se pisa la nueva.
   if (miTurno !== turno) return;
-  destino.replaceChildren(...contenido);
+  const pie = fallo ? null : pieDePantalla({ nombre, apartado, detalle, contenido });
+  destino.replaceChildren(...contenido, ...(pie ? [pie] : []));
   pintada = fallo ? undefined : location.hash;
 }
 

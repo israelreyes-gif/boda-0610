@@ -119,7 +119,8 @@ Cómo se cumple:
 
 ## Ayuda
 
-- **Dos guías.** Invitados (`#/ayuda`, enlace «Ayuda · Privacidad» al pie del inicio) y novios (`#/novios/ayuda`, enlace «Ayuda» al pie de su zona). Cada tema son pasos numerados con pantallazos.
+- **Dos guías.** Invitados (`#/ayuda`) y novios (`#/novios/ayuda`). Cada tema son pasos numerados con pantallazos.
+- **Pie común.** El router pone «Ayuda · Privacidad» al final de cada pantalla (invitados y zona de novios), salvo en la ayuda, en los errores, en la despedida y en la entrada con PIN. «Ayuda» lleva al tema de esa pantalla (`views/ayuda/tema-de-pantalla.js`) o, si no lo hay, al índice. El pie lo pone `ui/pie-de-pantalla.js`: las vistas no llevan el suyo.
 - **Qué se enseña a cada invitado.** Solo lo que sirve ahora: pasada la boda quedan el álbum y el mensaje sorpresa, y lo que los novios no han abierto (canciones, retos, mensajes) no sale. Con la app cerrada no hay ayuda de invitados (se ve la despedida); la de los novios siempre está.
 - **Textos y temas** en `docs/js/views/ayuda/temas-invitados.js` y `temas-novios.js`. Cada paso es `[texto, imagen, descripción]`; `**así**` pone negrita.
 - **Pantallazos** en `docs/img/ayuda/`. Están sacados con la app local y datos inventados (nunca los reales, el repositorio es público). Las marcas se dibujan sobre la posición real de cada elemento y sus números son los de los pasos. Si cambia una pantalla, hay que volver a sacarlos.

@@ -48,6 +48,5 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
     elemento("h1", {}, "Nuestra boda"),
     pestanas(actual),
     ...(await APARTADOS[actual]({ detalle, repintar })),
-    elemento("p", { class: "pie-enlaces" }, elemento("a", { class: "pie-enlace", href: "#/novios/ayuda" }, "Ayuda")),
   ];
 }
