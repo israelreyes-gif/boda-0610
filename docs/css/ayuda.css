@@ -8,5 +8,5 @@
 .paso > div { flex: 1; min-width: 0; padding-top: 2px; }
 .paso p { margin: 0; }
 .captura { display: block; width: 100%; max-width: 320px; height: auto; margin: 10px 0 2px; border: 1px solid var(--linea); border-radius: 12px; }
-/* Enlaces pequeños del pie del inicio: Ayuda · Privacidad. */
+/* Enlaces pequeños fijos sobre el menú: Ayuda · Privacidad. */
 .pie-enlaces { display: flex; align-items: center; justify-content: center; color: var(--suave); }

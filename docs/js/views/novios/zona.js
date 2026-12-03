@@ -44,9 +44,8 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
   if (actual === "tareas" && detalle === "nueva") return nuevaTarea();
   if (actual === "tareas" && /^\d+$/.test(detalle)) return fichaTarea({ detalle, repintar });
   if (apartado === "ayuda") return ayudaNovios({ detalle });
-  return [
-    elemento("h1", {}, "Nuestra boda"),
-    pestanas(actual),
-    ...(await APARTADOS[actual]({ detalle, repintar })),
-  ];
+  const contenido = await APARTADOS[actual]({ detalle, repintar });
+  // Las subpestañas, si las hay, suben a la cabecera fija.
+  const sub = contenido[0]?.classList?.contains("sub") ? [contenido.shift()] : [];
+  return [elemento("div", { class: "cabecera" }, elemento("h1", {}, "Nuestra boda"), pestanas(actual), ...sub), ...contenido];
 }

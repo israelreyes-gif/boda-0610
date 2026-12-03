@@ -2,7 +2,7 @@
 import { leer } from "./store.js";
 import { entrarPorQr } from "./entrada-qr.js";
 import { mostrarError } from "./ui/mensajes/error.js";
-import { pintarMenu, ocultarMenu } from "./ui/menu.js";
+import { pintarMenu, ocultarMenu, enlacesDelMenu } from "./ui/menu.js";
 import { elemento } from "./ui/dom.js";
 import { vistaAcceso } from "./views/acceso.js";
 import { vistaInicio } from "./views/inicio.js";
@@ -17,7 +17,7 @@ import { vistaError } from "./views/error.js";
 import { vistaPrivacidad } from "./views/privacidad.js";
 import { vistaCerrada } from "./views/cerrada.js";
 import { vistaAyuda } from "./views/ayuda.js";
-import { pieDePantalla } from "./ui/pie-de-pantalla.js";
+import { ayudaDePantalla } from "./ui/ayuda-de-pantalla.js";
 
 const VISTAS = { inicio: vistaInicio, confirmar: vistaConfirmar, horario: vistaHorario, canciones: vistaCanciones, retos: vistaRetos, carta: vistaCarta, album: vistaAlbum, ayuda: vistaAyuda, novios: vistaNovios };
 const DENTRO_DE_INICIO = ["confirmar", "horario", "canciones", "retos", "carta", "ayuda"];
@@ -63,8 +63,8 @@ export async function pintar() {
   }
   // Si mientras tanto se ha cambiado de pantalla, no se pisa la nueva.
   if (miTurno !== turno) return;
-  const pie = fallo ? null : pieDePantalla({ nombre, apartado, detalle, contenido });
-  destino.replaceChildren(...contenido, ...(pie ? [pie] : []));
+  enlacesDelMenu(fallo ? null : ayudaDePantalla({ nombre, apartado, detalle }));
+  destino.replaceChildren(...contenido);
   pintada = fallo ? undefined : location.hash;
 }
 
