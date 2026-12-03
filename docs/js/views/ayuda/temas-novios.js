@@ -29,7 +29,7 @@ export const TEMAS_NOVIOS = [
     pasos: [
       ["Entrad en **Invitados**.", "novios-invitados", "Invitados con la pestaña, el formulario de añadir y la parte Mesas marcados."],
       ["En **Lista**, escribid el nombre de cada invitado y pulsad **Añadir invitado**."],
-      ["Cuando alguien confirme, lo veréis en **Confirmados**. Si responde con un nombre que no coincide con vuestra lista, aparece en **Por unir** para que lo unáis a su ficha."],
+      ["Cuando alguien confirme, lo veréis en **Confirmados**. Si responde con un nombre que no coincide con vuestra lista, aparece en **Por unir** para que lo unáis a su ficha. Cada invitado solo puede tener una respuesta unida: para cambiarla, entrad en su ficha, pulsad **Separar** y luego unid la nueva."],
       ["En **Mesas**, cread las mesas y sentad a cada invitado."],
     ],
   },

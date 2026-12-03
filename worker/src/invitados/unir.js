@@ -7,10 +7,11 @@ export async function unir(db, respuesta, invitadoId) {
   await invitados.sumar(db, invitadoId, respuesta);
 }
 
-// Se unen solas si el nombre coincide (sin mirar mayúsculas ni tildes).
+// Se unen solas si el nombre coincide (sin mirar mayúsculas ni tildes) y la ficha aún no tiene respuesta.
 export async function unirSiCoincide(db, clave) {
   const respuesta = await respuestas.porClave(db, clave);
   if (!respuesta || respuesta.invitadoId || respuesta.separada) return;
   const invitado = await invitados.porClave(db, clave);
-  if (invitado) await unir(db, respuesta, invitado.id);
+  // Si la ficha ya tiene otra respuesta unida, esta se queda por unir hasta que los novios decidan.
+  if (invitado && !(await respuestas.ultimaDe(db, invitado.id))) await unir(db, respuesta, invitado.id);
 }

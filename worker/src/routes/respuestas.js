@@ -27,6 +27,8 @@ export async function unirRespuesta({ request, db, id }) {
   if (respuesta.invitadoId) throw new HttpError("Esa respuesta ya está unida", 409);
   const ficha = nuevo === true ? await fichaNueva(db, respuesta) : await invitados.uno(db, Number(invitadoId) || 0);
   if (!ficha) throw new HttpError("Ese invitado ya no está en la lista", 404);
+  // Una persona, una respuesta: para cambiarla, primero se separa la que tiene.
+  if (await tabla.ultimaDe(db, ficha.id)) throw new HttpError("Esa persona ya tiene una respuesta unida. Sepárala antes en su ficha.", 409);
   await unir(db, respuesta, ficha.id);
   return json({ ok: true });
 }

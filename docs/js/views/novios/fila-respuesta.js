@@ -7,7 +7,9 @@ import { resolverRespuesta } from "./resolver.js";
 export function filaRespuesta(respuesta, invitados, repintar) {
   const { nombre, estado, menu, mensaje } = respuesta;
   const abrir = async () => {
-    const eleccion = await elegirInvitado(nombre, invitados);
+    // Una persona, una respuesta: los que ya tienen una unida no se pueden elegir (hay que separarla antes).
+    const libres = invitados.filter((i) => !i.respuestas.length);
+    const eleccion = await elegirInvitado(nombre, libres, invitados.length - libres.length);
     if (eleccion) resolverRespuesta(respuesta, eleccion, repintar);
   };
   return elemento(

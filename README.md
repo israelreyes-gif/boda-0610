@@ -41,6 +41,7 @@ Cómo se cumple:
 - Lo que envían los invitados es una **respuesta**. Si el nombre coincide con la lista (sin mirar mayúsculas ni tildes) se une sola; si no, queda **por unir**.
 - Al unir una respuesta, la app la recuerda: si esa persona vuelve a responder, se actualiza su ficha.
 - Separar una respuesta impide que se vuelva a unir sola.
+- **Una persona, una respuesta.** Una ficha solo puede tener una respuesta unida: el servidor rechaza unir otra (409) y tampoco se une sola. Para cambiarla, primero se separa la que tiene. En la ventana de unir no salen los invitados que ya tienen una.
 - Quitar a un invitado borra también sus respuestas unidas.
 - En la ficha se anota lo que digan de palabra. Una respuesta sin menú o sin mensaje no borra lo anotado.
 
