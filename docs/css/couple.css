@@ -7,6 +7,8 @@ label.publicar { flex-direction: row; align-items: center; gap: 12px; }
 .sub a { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; min-height: 38px; border-radius: 99px; color: var(--suave); font-size: 14px; font-weight: 600; text-decoration: none; }
 .sub a[aria-current] { background: var(--olivo-claro); color: var(--tinta); }
 .sub.filas { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 22px; }
+.cabecera ~ h2 { margin-top: 2px; }
+.codigo-actual { padding-block: 8px; }
 .pestanas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .pestanas a { min-height: 44px; padding: 0; font-size: clamp(11px, 3.1vw, 13px); }
 .clave { overflow-wrap: anywhere; }

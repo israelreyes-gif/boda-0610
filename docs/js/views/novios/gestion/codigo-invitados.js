@@ -23,8 +23,8 @@ export async function codigoInvitados(repintar) {
     elemento("h2", {}, "Código de invitados"),
     elemento(
       "div",
-      { class: "tarjeta" },
-      elemento("p", { class: "suave" }, "Código actual"),
+      { class: "tarjeta fila codigo-actual" },
+      elemento("p", { class: "suave crece" }, "Código actual"),
       elemento("p", { class: "fuerte clave" }, actual),
     ),
     formulario(

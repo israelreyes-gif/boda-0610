@@ -40,8 +40,13 @@ export async function datosInvitados(repintar) {
       "div",
       { class: "tarjeta" },
       elemento("p", { class: "suave" }, estado),
-      !borrado && elemento("button", { type: "button", class: "secundario", disabled: !cerrada, onClick: bajar }, copia ? "Descargar otra vez" : "Descargar copia"),
-      !borrado && elemento("button", { type: "button", class: "texto-rojo", disabled: !cerrada || !copia, onClick: borrar }, "Borrar datos de invitados"),
+      !borrado &&
+        elemento(
+          "div",
+          { class: "acciones" },
+          elemento("button", { type: "button", class: "secundario", disabled: !cerrada, onClick: bajar }, copia ? "Descargar otra vez" : "Descargar copia"),
+          elemento("button", { type: "button", class: "texto-rojo", disabled: !cerrada || !copia, onClick: borrar }, "Borrar datos de invitados"),
+        ),
     ),
   ];
 }
