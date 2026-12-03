@@ -5,7 +5,7 @@ const DETALLES = { horario: "abrir", canciones: "abrir", retos: "abrir", mensaje
 
 function temaDeNovios(apartado, detalle) {
   if (apartado === "invitados") return "invitados";
-  if (apartado === "gestion") return "cierre";
+  if (apartado === "gestion") return detalle === "boda" ? "cierre" : "claves";
   if (apartado !== "detalles") return undefined;
   if (!detalle || detalle === "datos") return "datos";
   return DETALLES[detalle] || (/^(momento|reto)-/.test(detalle) ? "abrir" : undefined);

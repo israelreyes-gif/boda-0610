@@ -4,7 +4,7 @@ label.publicar { flex-direction: row; align-items: center; gap: 12px; }
 .publicar .suave { font-weight: 400; }
 .publicar input { width: 28px; min-height: 28px; flex: none; accent-color: var(--olivo); }
 .sub { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border: 1px solid var(--linea); border-radius: 99px; background: var(--tarjeta); }
-.sub a { display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 99px; color: var(--suave); font-size: 14px; font-weight: 600; text-decoration: none; }
+.sub a { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; min-height: 38px; border-radius: 99px; color: var(--suave); font-size: 14px; font-weight: 600; text-decoration: none; }
 .sub a[aria-current] { background: var(--olivo-claro); color: var(--tinta); }
 .sub.filas { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 22px; }
 .pestanas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }

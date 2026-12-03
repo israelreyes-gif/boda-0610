@@ -24,7 +24,7 @@ export async function avisarFinDeBoda(apartado) {
     avisado = true;
     await esperarApertura(); // no se pone encima de la animación del principio
     const [titulo, texto] = mensaje({ cerrada, fecha, borrado });
-    if (await advertir(titulo, texto, "Ir a Gestión", "Más tarde")) location.hash = "#/novios/gestion";
+    if (await advertir(titulo, texto, "Ir a Gestión", "Más tarde")) location.hash = "#/novios/gestion/boda";
   } catch {
     // sin conexión: se avisará la próxima vez
   }

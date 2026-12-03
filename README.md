@@ -95,7 +95,7 @@ Cómo se cumple:
 - Tras los tres primeros fallos con el PIN hay una espera creciente (5 s, 15 s, 30 s… hasta 15 min) para toda la app. El código de invitados mantiene su límite (100 fallos en 15 min).
 - Un móvil de los novios que ya entró con el PIN guarda un testigo firmado (cabecera `X-Session`, la que el proxy de Netlify ya deja pasar) y no espera, pero sigue necesitando el PIN. Cambiar el PIN anula todos los testigos.
 - El PIN se guarda con PBKDF2 (20.000 vueltas, anotadas en el propio sello). No son más porque el PIN se comprueba en cada petición de los novios y el plan gratuito de Workers da pocos milisegundos de CPU. Los PIN sellados a la antigua se renuevan solos al entrar. Mínimo 8 caracteres al cambiarlo.
-- En **Gestión** los novios ven cuántos intentos fallidos hubo en el último día.
+- **Gestión** tiene dos partes: **Accesos** (código de invitados, PIN e intentos fallidos) y **Después de la boda** (cierre, copia y borrado, con un enlace al cambio de código). En Accesos los novios ven cuántos intentos fallidos hubo en el último día.
 
 ## Mensajes sorpresa
 
@@ -108,8 +108,8 @@ Cómo se cumple:
 
 ## Cierre y datos después de la boda
 
-- **Cierre automático.** A partir de la fecha de cierre el Worker rechaza el código de invitados con un 410 ("La app ya está cerrada") y la app enseña una despedida. Por defecto son 30 días después de la boda; en **Gestión → Cierre de la app** se cambia (nunca antes del día siguiente a la boda). Los novios siguen entrando con el PIN. Para reabrir basta poner una fecha futura.
-- **Aviso.** Pasada la boda, al abrir la zona de novios sale un mensaje (una vez por apertura) que lleva a Gestión. Tiene tres versiones: con la app abierta (dice cuándo se cierra), con la app cerrada (copiar, borrar y cambiar el código) y tras borrar los datos ("Casi está todo": falta cambiar el código). Deja de salir cuando se han borrado los datos y se ha cambiado el código de invitados después. No hay notificaciones push.
+- **Cierre automático.** A partir de la fecha de cierre el Worker rechaza el código de invitados con un 410 ("La app ya está cerrada") y la app enseña una despedida. Por defecto son 30 días después de la boda; en **Gestión → Después de la boda → Cierre de la app** se cambia (nunca antes del día siguiente a la boda). Los novios siguen entrando con el PIN. Para reabrir basta poner una fecha futura.
+- **Aviso.** Pasada la boda, al abrir la zona de novios sale un mensaje (una vez por apertura) que lleva a Gestión → Después de la boda. Tiene tres versiones: con la app abierta (dice cuándo se cierra), con la app cerrada (copiar, borrar y cambiar el código) y tras borrar los datos ("Casi está todo": falta cambiar el código). Deja de salir cuando se han borrado los datos y se ha cambiado el código de invitados después. No hay notificaciones push.
 - **Copia.** Solo cuando la app ya está cerrada a los invitados. **Gestión → Después de la boda → Descargar copia** baja un `datos-boda.json` con invitados, respuestas, mesas, canciones, retos, horario y tareas. Sin identificadores de móvil. Los mensajes sorpresa solo salen si ya se pueden leer.
 - **Borrado.** Solo con la app cerrada, después de descargar la copia y con confirmación. Borra invitados, respuestas, canciones, votos y mensajes sorpresa, y quita el identificador de móvil de las fotos. Se quedan detalles, tareas, horario, retos, mesas y las fotos del álbum (que están en el Drive de los novios).
 - Si la fecha de la boda se pone en un día que aún no ha pasado, la copia y el borrado vuelven a empezar de cero.
