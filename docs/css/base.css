@@ -19,6 +19,10 @@ main {
   gap: 12px;
 }
 main > * { flex-shrink: 0; }
+/* Cabecera fija: el título (y en novios las pestañas y subpestañas) no salen por arriba al desplazarse. */
+.cabecera { position: sticky; top: calc(-24px - env(safe-area-inset-top)); z-index: 1; display: flex; flex-direction: column; gap: 8px; margin-top: calc(-24px - env(safe-area-inset-top)); padding: calc(24px + env(safe-area-inset-top)) 0 8px; background: var(--fondo); box-shadow: 0 0 0 100vmax var(--fondo); clip-path: inset(0 -100vmax); }
+.cabecera h1 { font-size: 32px; }
+
 h1, h2 { margin: 0; font-family: var(--titulo); font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
 h1 { font-size: 40px; }
 h2 { font-size: 28px; margin-top: 8px; }

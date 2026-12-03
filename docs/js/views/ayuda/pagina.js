@@ -1,5 +1,6 @@
 // Índice de la ayuda o un tema con sus pasos. "base" es la dirección de la ayuda (#/ayuda).
 import { elemento } from "../../ui/dom.js";
+import { cabecera } from "../../ui/cabecera.js";
 import { dibujo } from "../../ui/dibujos.js";
 import { conNegritas } from "./negritas.js";
 
@@ -11,7 +12,7 @@ const paso = ([texto, nombre, alt]) =>
 
 function indice(temas, base, volver) {
   return [
-    elemento("h1", {}, "Ayuda"),
+    cabecera(elemento("h1", {}, "Ayuda")),
     elemento("p", { class: "suave" }, "Elige lo que quieres hacer."),
     elemento(
       "ul",
@@ -37,7 +38,7 @@ function indice(temas, base, volver) {
 function tema(temas, actual, base) {
   const siguiente = temas[temas.indexOf(actual) + 1];
   return [
-    elemento("h1", {}, actual.titulo),
+    cabecera(elemento("h1", {}, actual.titulo)),
     elemento("ol", { class: "pasos" }, actual.pasos.map(paso)),
     actual.nota && elemento("p", { class: "tarjeta suave" }, actual.nota),
     siguiente && elemento("a", { class: "boton", href: `${base}/${siguiente.id}` }, `Siguiente: ${siguiente.titulo}`),

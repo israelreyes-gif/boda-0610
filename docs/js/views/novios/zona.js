@@ -1,5 +1,6 @@
 // Zona de novios: pide el PIN y muestra el apartado elegido.
 import { elemento } from "../../ui/dom.js";
+import { cabecera } from "../../ui/cabecera.js";
 import { leer } from "../../store.js";
 import { asegurarDispositivo } from "../../lib/dispositivo.js";
 import { entradaPin } from "./pin.js";
@@ -47,5 +48,5 @@ export async function vistaNovios({ apartado, detalle, repintar }) {
   const contenido = await APARTADOS[actual]({ detalle, repintar });
   // Las subpestañas, si las hay, suben a la cabecera fija.
   const sub = contenido[0]?.classList?.contains("sub") ? [contenido.shift()] : [];
-  return [elemento("div", { class: "cabecera" }, elemento("h1", {}, "Nuestra boda"), pestanas(actual), ...sub), ...contenido];
+  return [cabecera(elemento("h1", {}, "Nuestra boda"), pestanas(actual), ...sub), ...contenido];
 }

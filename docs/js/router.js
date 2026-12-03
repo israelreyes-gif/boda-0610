@@ -33,9 +33,14 @@ export async function pintar() {
 
   if (seccion === "privacidad") {
     pintada = undefined;
-    ocultarMenu();
     const pagina = await vistaPrivacidad();
-    if (miTurno === turno) destino.replaceChildren(...pagina);
+    if (miTurno !== turno) return;
+    // Con acceso, el menú y la ayuda siguen a la vista; sin él (viene del acceso) no hay a dónde ir.
+    if (conAcceso) {
+      pintarMenu(null);
+      enlacesDelMenu(ayudaDePantalla({ nombre: leer("codigo") ? "inicio" : "novios" }));
+    } else ocultarMenu();
+    destino.replaceChildren(...pagina);
     return;
   }
   if (!conAcceso) {
